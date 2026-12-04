@@ -1,0 +1,1654 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>난행복한남자 시집 — 최신일 시인</title>
+  <meta name="description" content="최신일 시인(필명 난 행복한 남자)의 온라인 시집. 사계절의 숨결과 삶의 온기를 담은 시 「버들 강아지」, 「가뭄과 우산」과 작가노트를 만나 보세요." />
+  <meta name="author" content="최신일 (난 행복한 남자)" />
+  <meta name="theme-color" content="#5C7351" />
+  <link rel="canonical" href="https://yuriview.github.io/happyman/" />
+
+  <!-- Open Graph / 카카오톡 링크 미리보기 -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="난행복한남자 시집" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:title" content="난행복한남자 시집 — 최신일 시인" />
+  <meta property="og:description" content="사계절의 숨결과 삶의 온기를 담은 온라인 시집. 「버들 강아지」, 「가뭄과 우산」과 작가노트." />
+  <meta property="og:url" content="https://yuriview.github.io/happyman/" />
+  <meta property="og:image" content="https://yuriview.github.io/happyman/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="난행복한남자 시집 — 최신일 시인" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="난행복한남자 시집 — 최신일 시인" />
+  <meta name="twitter:description" content="사계절의 숨결과 삶의 온기를 담은 온라인 시집." />
+  <meta name="twitter:image" content="https://yuriview.github.io/happyman/og-image.png" />
+
+  <!-- 파비콘 -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="shortcut icon" href="favicon.svg" />
+
+  <!-- 웹폰트: 명조(Hahmlet) · 고딕(Pretendard) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@300;400;500;600;700&display=swap"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"
+  />
+
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-B4FC86Z5XZ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-B4FC86Z5XZ');
+  </script>
+
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --surface: #ffffff;
+      --surface-soft: #f3eee5;
+      --text: #2a2521;
+      --text-muted: #766d63;
+      --accent: #5c7351;
+      --accent-soft: rgba(92, 115, 81, 0.12);
+      --border: #e6dfd3;
+      --shadow: 0 8px 28px rgba(42, 37, 33, 0.06);
+      --poem-size: 20px;
+      --poem-line: 1.92;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #181715;
+        --surface: #22201d;
+        --surface-soft: #2b2824;
+        --text: #ede8df;
+        --text-muted: #a69d91;
+        --accent: #8fb07f;
+        --accent-soft: rgba(143, 176, 127, 0.16);
+        --border: #34302b;
+        --shadow: 0 8px 28px rgba(0, 0, 0, 0.32);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #181715;
+      --surface: #22201d;
+      --surface-soft: #2b2824;
+      --text: #ede8df;
+      --text-muted: #a69d91;
+      --accent: #8fb07f;
+      --accent-soft: rgba(143, 176, 127, 0.16);
+      --border: #34302b;
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.32);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+      min-height: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      padding-bottom: calc(28px + env(safe-area-inset-bottom));
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    .app-shell {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 18px 16px 24px;
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .hero-title {
+      font-family: 'Hahmlet', serif;
+      font-size: 26px;
+      font-weight: 700;
+      margin: 8px 0 4px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-sub {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-pill {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 9px 15px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 820px) {
+      .layout {
+        grid-template-columns: 320px 1fr;
+        align-items: start;
+      }
+    }
+
+    .sidebar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .sidebar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .sidebar-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: none;
+      border: none;
+      padding: 6px 0;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .sidebar-toggle-arrow {
+      font-size: 14px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .sidebar-body {
+      margin-top: 12px;
+    }
+
+    .sidebar.collapsed .sidebar-body {
+      display: none;
+    }
+
+    @media (min-width: 820px) {
+      .sidebar.collapsed .sidebar-body {
+        display: block;
+      }
+      .sidebar-toggle-arrow {
+        display: none;
+      }
+    }
+
+    .search-box {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      margin-bottom: 10px;
+    }
+
+    .search-box:focus {
+      border-color: var(--accent);
+    }
+
+    .poem-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 240px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    @media (min-width: 820px) {
+      .poem-list {
+        max-height: 560px;
+      }
+    }
+
+    .poem-item {
+      text-align: left;
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--text);
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .poem-item.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .poem-item-no {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 4px;
+      letter-spacing: 0.04em;
+    }
+
+    .poem-item-title {
+      font-family: 'Hahmlet', serif;
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .poem-item-preview {
+      font-size: 14.5px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .reader {
+      position: relative;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 24px 32px;
+      box-shadow: var(--shadow);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .reader.has-bg::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(252, 249, 243, 0.78) 0%,
+        rgba(252, 249, 243, 0.72) 60%,
+        rgba(252, 249, 243, 0.84) 100%
+      );
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .reader.has-bg::before {
+        background: linear-gradient(
+          180deg,
+          rgba(28, 26, 23, 0.82) 0%,
+          rgba(28, 26, 23, 0.78) 60%,
+          rgba(28, 26, 23, 0.88) 100%
+        );
+      }
+    }
+
+    :root[data-theme="dark"] .reader.has-bg::before {
+      background: linear-gradient(
+        180deg,
+        rgba(28, 26, 23, 0.82) 0%,
+        rgba(28, 26, 23, 0.78) 60%,
+        rgba(28, 26, 23, 0.88) 100%
+      );
+    }
+
+    .reader > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    @media (min-width: 640px) {
+      .reader {
+        padding: 40px 44px 44px;
+      }
+    }
+
+    .reader-header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 18px;
+      margin-bottom: 26px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .reader-header-main {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .note-btn {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 15px;
+      border-radius: 12px;
+      border: 1px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      margin-top: 4px;
+    }
+
+    .note-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .reader-no {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+    }
+
+    .reader-title {
+      font-family: 'Hahmlet', serif;
+      font-size: 28px;
+      font-weight: 700;
+      margin: 0 0 8px;
+      line-height: 1.35;
+      letter-spacing: -0.02em;
+    }
+
+    .reader-author {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .poem-body {
+      font-family: 'Hahmlet', serif;
+      font-size: var(--poem-size);
+      line-height: var(--poem-line);
+      color: var(--text);
+      max-width: 34em;
+    }
+
+    .stanza {
+      margin: 0 0 1.45em 0;
+      white-space: pre-line;
+      word-break: keep-all;
+    }
+
+    .stanza:last-child {
+      margin-bottom: 0;
+    }
+
+    .author-note {
+      margin: -10px 0 24px;
+      padding: 18px 20px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      max-width: 36em;
+    }
+
+    .author-note[hidden] {
+      display: none;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .author-note {
+        background: rgba(34, 32, 29, 0.72);
+      }
+    }
+
+    :root[data-theme="dark"] .author-note {
+      background: rgba(34, 32, 29, 0.72);
+    }
+
+    .author-note-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+
+    .author-note-body {
+      font-family: 'Hahmlet', serif;
+      font-size: 16.5px;
+      line-height: 1.85;
+      color: var(--text);
+      white-space: pre-line;
+      word-break: keep-all;
+      margin: 0;
+    }
+
+    /* 시 한 편 도구 (공유 · 이미지 저장) */
+    .poem-tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 34px;
+    }
+
+    .tool-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 11px 17px;
+      border-radius: 999px;
+      border: 1px solid var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, opacity 0.15s ease;
+    }
+
+    .tool-btn:hover {
+      background: rgba(92, 115, 81, 0.2);
+    }
+
+    .tool-btn:disabled {
+      opacity: 0.6;
+      cursor: default;
+    }
+
+    .reader-footer {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .poem-nav {
+      display: flex;
+      gap: 8px;
+    }
+
+    .empty-state {
+      padding: 24px 12px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .nav-tab {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 11px 17px;
+      font-size: 15.5px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .nav-tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .profile-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 22px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (min-width: 700px) {
+      .profile-card {
+        grid-template-columns: 240px 1fr;
+        padding: 36px 34px;
+        gap: 32px;
+      }
+    }
+
+    .profile-photo-wrap {
+      width: 100%;
+      max-width: 240px;
+      margin: 0 auto;
+    }
+
+    .profile-photo {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      display: block;
+    }
+
+    .profile-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+
+    .profile-name {
+      font-family: 'Hahmlet', serif;
+      font-size: 26px;
+      font-weight: 700;
+      margin: 0 0 4px;
+    }
+
+    .profile-pen {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin: 0 0 18px;
+    }
+
+    .profile-bio {
+      font-family: 'Hahmlet', serif;
+      font-size: 17px;
+      line-height: 1.9;
+      color: var(--text);
+      margin: 0 0 22px;
+      word-break: keep-all;
+    }
+
+    .profile-history-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 0 0 8px;
+    }
+
+    .profile-history {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 16px;
+      color: var(--text);
+    }
+
+    .profile-history li::before {
+      content: "• ";
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* 토스트 */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(28px + env(safe-area-inset-bottom));
+      transform: translate(-50%, 14px);
+      background: rgba(42, 37, 33, 0.92);
+      color: #f9f6f0;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-size: 14.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 90;
+      max-width: calc(100vw - 40px);
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* 이미지 저장 모달 */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 18, 16, 0.66);
+      backdrop-filter: blur(3px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 100;
+    }
+
+    .modal {
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 420px;
+      max-height: calc(100vh - 36px);
+      display: flex;
+      flex-direction: column;
+      padding: 16px 16px 18px;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .modal-head strong {
+      font-family: 'Hahmlet', serif;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .modal-close {
+      border: none;
+      background: none;
+      color: var(--text-muted);
+      font-size: 18px;
+      line-height: 1;
+      padding: 6px 8px;
+      cursor: pointer;
+      border-radius: 8px;
+    }
+
+    .modal-tip {
+      margin: 0 0 12px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--text-muted);
+    }
+
+    .modal-img-wrap {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #f2ece0;
+      display: flex;
+      justify-content: center;
+      padding: 6px;
+    }
+
+    .modal-img-wrap img {
+      display: block;
+      width: 100%;
+      max-width: 340px;
+      height: auto;
+      border-radius: 8px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .modal-actions .btn-primary {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      background: var(--accent);
+      color: #fff;
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <span class="badge">🌿 최신일 시인 · 난 행복한 남자</span>
+          <h1 class="hero-title">난행복한남자 시집</h1>
+          <p class="hero-sub">사계절의 숨결과 삶의 온기를 담은 온라인 시집</p>
+        </div>
+        <div class="controls" aria-label="보기 설정">
+          <button type="button" class="btn-pill active" data-size="20">글자 보통</button>
+          <button type="button" class="btn-pill" data-size="24">글자 크게</button>
+          <button type="button" class="btn-pill" id="themeToggle">🌙 어둡게</button>
+        </div>
+      </div>
+      <nav class="nav-tabs" aria-label="메뉴">
+        <button type="button" class="nav-tab active" id="tabPoems">📖 시집 보기</button>
+        <button type="button" class="nav-tab" id="tabProfile">👤 시인 소개</button>
+      </nav>
+    </header>
+
+    <section class="profile-card" id="profileSection" hidden>
+      <div class="profile-photo-wrap">
+        <img src="poet-profile.jpg" alt="최신일 시인(난 행복한 남자)" class="profile-photo" />
+      </div>
+      <div>
+        <div class="profile-kicker">POET PROFILE</div>
+        <h2 class="profile-name">최신일 시인</h2>
+        <p class="profile-pen">필명 · 난 행복한 남자</p>
+        <p class="profile-bio">
+          함열에서 태어나 사계절의 숨결과 들판의 이야기를 시로 옮겨 적는 최신일 시인입니다.
+          한국문인협회와 한울문학협회를 통해 등단한 뒤, 삶과 자연 속에서 길어 올린 다정한 시선으로 한 편 한 편 시를 써 내려가고 있습니다.<br /><br />
+          ‘난 행복한 남자’라는 필명처럼, 고단한 날에도 끝내 마음을 건져 올리는 따뜻한 시어를 독자분들과 나눕니다.
+        </p>
+        <div class="profile-history-title">약력</div>
+        <ul class="profile-history">
+          <li>함열 출생</li>
+          <li>한국문인협회 등단</li>
+          <li>한울문학협회 등단</li>
+        </ul>
+        <button type="button" class="nav-tab active" id="goPoemsBtn">📖 시 읽으러 가기</button>
+      </div>
+    </section>
+
+    <div class="layout" id="poemsLayout">
+      <aside class="sidebar collapsed" id="sidebarPanel">
+        <div class="sidebar-header">
+          <button type="button" class="sidebar-toggle" id="sidebarToggle" aria-expanded="false">
+            <span>📖 수록 시 목록</span>
+            <span class="badge" id="poemCount"></span>
+            <span class="sidebar-toggle-arrow" id="sidebarArrow">▾ 펼치기</span>
+          </button>
+        </div>
+        <div class="sidebar-body">
+          <input
+            type="search"
+            class="search-box"
+            id="searchInput"
+            placeholder="제목, 시 번호(001010), 시어 검색..."
+            aria-label="시 검색"
+          />
+          <div class="poem-list" id="poemList"></div>
+        </div>
+      </aside>
+
+      <main class="reader" id="readerPanel"></main>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="modal-backdrop" id="imgModal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="imgModalTitle">
+      <div class="modal-head">
+        <strong id="imgModalTitle">시 이미지 카드</strong>
+        <button type="button" class="modal-close" id="imgModalClose" aria-label="닫기">✕</button>
+      </div>
+      <p class="modal-tip" id="imgModalTip"></p>
+      <div class="modal-img-wrap">
+        <img id="imgModalImg" alt="시 이미지 카드 미리보기" />
+      </div>
+      <div class="modal-actions">
+        <a class="btn-primary" id="imgDownload" download>📥 PNG로 저장</a>
+        <button type="button" class="btn-pill" id="imgModalClose2">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const POEMS = [
+      {
+        id: "001010",
+        title: "버들 강아지",
+        author: "난 행복한 남자",
+        bg: "willow-bg.png",
+        stanzas: [
+          "대청마루 앞\n연둣빛 버들강아지 휘늘어져\n봄기운 맞이하던 날",
+          "안방 문턱을 넘나드는\n북풍 한설 삭풍의 몸부림이\n서풋서풋 내려앉으면",
+          "낭창낭창한 허리에\n솜털 목도리 둘러쓰고",
+          "물여울에\n꽃샘\n잎샘\n설 늙은이\n얼어 죽는다 했는데",
+          "벌거벗은\n아지랑이 껴안고\n춘삼월 호시절 찾아온다 하여",
+          "꽃샘추위 끝자락에\n남풍을 엮어\n꽃봉오리 매초롬하게\n피워내고 싶었다",
+          "성질 급한\n개구리들\n조밥에 섞인 콩처럼\n설컹설컹 씹히듯",
+          "품속을 파고들어\n다시금 몸을 움츠리지만",
+          "아지랑이\n눈물 머무는 곳마다",
+          "봄 햇살 즈려 밟아 놓고\n하얀 종아리 걷어 올린\n버들강아지",
+          "물 여울의 바람결에\n목청을 돋우어",
+          "울음 운다"
+        ]
+      },
+      {
+        id: "951010",
+        title: "가뭄과 우산",
+        author: "난 행복한 남자",
+        bg: "drought-bg.png",
+        noteTitle: "작가노트 — 〈가뭄과 우산〉",
+        note: "비가 오지 않는다는 것은 단순히 하늘이 메마르는 일이 아니었다.\n마른 벼를 바라보며 하루하루 타들어 가는 농심을 지켜보는 일,\n그것은 아무것도 해줄 수 없는 사람에게 더 큰 고통이었다.\n우산을 들고 마당에 서 있지만 정작 펼칠 비가 없다.\n비쩍 마른 벼의 구부정한 허리를 바라보며 내 가슴 또한 타들어 갔다.\n갈라진 논바닥을 걸으며 머리채를 부여잡고 싶은 절망,\n논두렁마다 자지러지는 듯한 울음소리,\n그리고 그 모든 하소연을 받아줄 수 있는 것은 결국 나 자신뿐이었다.\n나는 그날의 가뭄을 단순한 자연의 목마름으로 기억하지 않는다.\n그것은 삶을 버티는 사람들의 절박한 기다림이었고,\n농심에서 흘러내린 피눈물이었다.\n그래서 마지막에 남은 것은 비 한 방울 없는 하늘도,\n갈라진 논바닥도 아니었다.\n너와 나의 그 자리에는 빗물도 말랐더라.\n그 한마디에 그해 여름의 목마름과 말없이 견뎌낸\n사람들의 마음을 담아두었다.\n-난 행복한 남자",
+        stanzas: [
+          "지금 내가 왜\n여기 서 있는지조차\n못마땅한데",
+          "우산도\n고개를 숙이는\n앞마당에 서서",
+          "바짝바짝 타들어 가는\n마른 들판을 바라보며\n속이 타들어 갈 때가\n한두 번이 아니었다",
+          "내가 할 수 있는 것은\n아무것도 없고\n비가 오지 않으면\n날마다 마른 우산을\n쥐어짜야만 하는 심정",
+          "비쩍 마른 너의\n구부정한 허리를 움켜쥐고\n갈기갈기 찢어진\n논바닥을 걸어가다\n거친 숨 몰아쉬며\n말라가는\n절규를",
+          "하소연할 곳은\n결국\n나뿐이었다",
+          "깊은 절망 속에서\n머리채를 부여잡고\n갈라진 논바닥에\n패대기치면",
+          "논두렁마다\n새파랗게 자지러지는\n울음소리가\n가슴을 헤집고 들어와\n농심을 저버린\n피눈물이 되었다",
+          "날마다\n버티는 절박함을\n여름 한철 목마름으로\n밤새도록 곱씹었더니",
+          "너와 나의\n그 자리에는",
+          "빗물도 말랐더라"
+        ]
+      }
+    ];
+
+    const SITE_TITLE = "난행복한남자 시집";
+    const SITE_URL = "https://yuriview.github.io/happyman/";
+
+    let activeId = POEMS[POEMS.length - 1].id;
+    let query = "";
+    let noteOpen = false;
+
+    const poemListEl = document.getElementById("poemList");
+    const poemCountEl = document.getElementById("poemCount");
+    const readerPanelEl = document.getElementById("readerPanel");
+    const searchInputEl = document.getElementById("searchInput");
+    const themeToggleEl = document.getElementById("themeToggle");
+    const sidebarPanelEl = document.getElementById("sidebarPanel");
+    const sidebarToggleEl = document.getElementById("sidebarToggle");
+    const sidebarArrowEl = document.getElementById("sidebarArrow");
+    const tabPoemsEl = document.getElementById("tabPoems");
+    const tabProfileEl = document.getElementById("tabProfile");
+    const profileSectionEl = document.getElementById("profileSection");
+    const poemsLayoutEl = document.getElementById("poemsLayout");
+    const goPoemsBtnEl = document.getElementById("goPoemsBtn");
+    const toastEl = document.getElementById("toast");
+    const imgModalEl = document.getElementById("imgModal");
+    const imgModalImgEl = document.getElementById("imgModalImg");
+    const imgModalTipEl = document.getElementById("imgModalTip");
+    const imgDownloadEl = document.getElementById("imgDownload");
+
+    /* ---------- helpers ---------- */
+
+    let toastTimer = null;
+    function toast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2400);
+    }
+
+    function currentPoem() {
+      return POEMS.find((p) => p.id === activeId) || POEMS[0];
+    }
+
+    function siteUrlFor(id) {
+      const base = location.origin + location.pathname;
+      return base + "#" + id;
+    }
+
+    const UA = navigator.userAgent || "";
+    const isInAppBrowser = /KAKAOTALK|Instagram|FBAN|FBAV|FB_IAB|Line\/|NAVER\(inapp|DaumApps|everytimeApp|Twitter/i.test(UA);
+    const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(UA);
+
+    function legacyCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-1000px";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try {
+        ok = document.execCommand("copy");
+      } catch (_) {
+        ok = false;
+      }
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    async function copyLink(url) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        try {
+          await navigator.clipboard.writeText(url);
+          toast("링크를 복사했어요. 붙여넣기만 하면 돼요.");
+          return;
+        } catch (_) {}
+      }
+      if (legacyCopy(url)) {
+        toast("링크를 복사했어요. 붙여넣기만 하면 돼요.");
+      } else {
+        toast("링크: " + url);
+      }
+    }
+
+    async function sharePoem(poem) {
+      const url = siteUrlFor(poem.id);
+      const title = poem.title + " — " + SITE_TITLE;
+      const text = poem.title + " · " + poem.author;
+
+      if (navigator.share && isMobile && !isInAppBrowser) {
+        try {
+          await navigator.share({ title: title, text: text, url: url });
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+      }
+      if (navigator.share && isInAppBrowser) {
+        try {
+          await navigator.share({ title: title, text: text, url: url });
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+      }
+      await copyLink(url);
+    }
+
+    /* ---------- 탭 ---------- */
+
+    function switchTab(view, updateHash) {
+      const showProfile = view === "profile";
+      profileSectionEl.hidden = !showProfile;
+      poemsLayoutEl.hidden = showProfile;
+      tabProfileEl.classList.toggle("active", showProfile);
+      tabPoemsEl.classList.toggle("active", !showProfile);
+      if (updateHash) {
+        setHash(showProfile ? "profile" : activeId);
+      }
+      if (showProfile) {
+        document.title = "시인 소개 — " + SITE_TITLE;
+      }
+    }
+
+    function setHash(value) {
+      const target = "#" + value;
+      if (location.hash === target) return;
+      try {
+        history.pushState(null, "", target);
+      } catch (_) {
+        location.hash = value;
+      }
+    }
+
+    tabPoemsEl.addEventListener("click", () => switchTab("poems", true));
+    tabProfileEl.addEventListener("click", () => switchTab("profile", true));
+    goPoemsBtnEl.addEventListener("click", () => switchTab("poems", true));
+
+    /* ---------- 사이드바 ---------- */
+
+    sidebarToggleEl.addEventListener("click", () => {
+      const isCollapsed = sidebarPanelEl.classList.toggle("collapsed");
+      sidebarToggleEl.setAttribute("aria-expanded", String(!isCollapsed));
+      sidebarArrowEl.textContent = isCollapsed ? "▾ 펼치기" : "▴ 접기";
+    });
+
+    /* ---------- 목록 ---------- */
+
+    function renderList() {
+      const q = query.trim().toLowerCase();
+      const filtered = POEMS.filter((p) => {
+        if (!q) return true;
+        return (
+          p.title.toLowerCase().includes(q) ||
+          p.id.toLowerCase().includes(q) ||
+          p.stanzas.join("\n").toLowerCase().includes(q)
+        );
+      });
+
+      poemCountEl.textContent = filtered.length + "편";
+      poemListEl.textContent = "";
+
+      if (filtered.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = "찾으시는 시가 아직 없어요.";
+        poemListEl.appendChild(empty);
+        return;
+      }
+
+      filtered.forEach((poem) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "poem-item" + (poem.id === activeId ? " active" : "");
+
+        const no = document.createElement("div");
+        no.className = "poem-item-no";
+        no.textContent = "詩 · No. " + poem.id;
+
+        const title = document.createElement("div");
+        title.className = "poem-item-title";
+        title.textContent = poem.title;
+
+        const preview = document.createElement("div");
+        preview.className = "poem-item-preview";
+        preview.textContent = poem.stanzas[0].replace(/\n/g, " ");
+
+        btn.appendChild(no);
+        btn.appendChild(title);
+        btn.appendChild(preview);
+
+        btn.addEventListener("click", () => selectPoem(poem.id, true));
+
+        poemListEl.appendChild(btn);
+      });
+    }
+
+    function selectPoem(id, scroll) {
+      activeId = id;
+      noteOpen = false;
+      renderList();
+      renderReader();
+      setHash(id);
+      if (scroll && isMobile) {
+        sidebarPanelEl.classList.add("collapsed");
+        sidebarToggleEl.setAttribute("aria-expanded", "false");
+        sidebarArrowEl.textContent = "▾ 펼치기";
+        readerPanelEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    /* ---------- 시 본문 ---------- */
+
+    function renderReader() {
+      const poem = currentPoem();
+      readerPanelEl.textContent = "";
+
+      if (poem.bg) {
+        readerPanelEl.classList.add("has-bg");
+        readerPanelEl.style.backgroundImage = 'url("' + poem.bg + '")';
+      } else {
+        readerPanelEl.classList.remove("has-bg");
+        readerPanelEl.style.backgroundImage = "";
+      }
+
+      document.title = poem.title + " — " + SITE_TITLE;
+
+      const header = document.createElement("div");
+      header.className = "reader-header";
+
+      const headerMain = document.createElement("div");
+      headerMain.className = "reader-header-main";
+
+      const no = document.createElement("div");
+      no.className = "reader-no";
+      no.textContent = "詩 · NO. " + poem.id;
+
+      const title = document.createElement("h2");
+      title.className = "reader-title";
+      title.textContent = poem.title;
+
+      const author = document.createElement("p");
+      author.className = "reader-author";
+      author.textContent = "지은이 · " + poem.author;
+
+      headerMain.appendChild(no);
+      headerMain.appendChild(title);
+      headerMain.appendChild(author);
+      header.appendChild(headerMain);
+
+      let noteBox = null;
+      if (poem.note) {
+        const noteBtn = document.createElement("button");
+        noteBtn.type = "button";
+        noteBtn.className = "note-btn" + (noteOpen ? " active" : "");
+        noteBtn.textContent = "📝 작가노트";
+
+        noteBox = document.createElement("aside");
+        noteBox.className = "author-note";
+        noteBox.hidden = !noteOpen;
+
+        const noteLabel = document.createElement("div");
+        noteLabel.className = "author-note-label";
+        noteLabel.textContent = poem.noteTitle || "작가노트";
+
+        const noteBody = document.createElement("p");
+        noteBody.className = "author-note-body";
+        noteBody.textContent = poem.note;
+
+        noteBox.appendChild(noteLabel);
+        noteBox.appendChild(noteBody);
+
+        noteBtn.addEventListener("click", () => {
+          noteOpen = !noteOpen;
+          noteBtn.classList.toggle("active", noteOpen);
+          noteBox.hidden = !noteOpen;
+        });
+
+        header.appendChild(noteBtn);
+      }
+
+      const body = document.createElement("div");
+      body.className = "poem-body";
+
+      poem.stanzas.forEach((stanzaText) => {
+        const p = document.createElement("p");
+        p.className = "stanza";
+        p.textContent = stanzaText;
+        body.appendChild(p);
+      });
+
+      /* 도구: 공유 · 이미지 저장 */
+      const tools = document.createElement("div");
+      tools.className = "poem-tools";
+
+      const shareBtn = document.createElement("button");
+      shareBtn.type = "button";
+      shareBtn.className = "tool-btn";
+      shareBtn.id = "shareBtn";
+      shareBtn.textContent = "🔗 이 시 공유하기";
+      shareBtn.addEventListener("click", () => sharePoem(poem));
+
+      const saveBtn = document.createElement("button");
+      saveBtn.type = "button";
+      saveBtn.className = "tool-btn";
+      saveBtn.id = "saveImageBtn";
+      saveBtn.textContent = "🖼️ 이미지 저장";
+      saveBtn.addEventListener("click", () => savePoemImage(poem, saveBtn));
+
+      tools.appendChild(shareBtn);
+      tools.appendChild(saveBtn);
+
+      const footer = document.createElement("div");
+      footer.className = "reader-footer";
+
+      const sig = document.createElement("span");
+      sig.textContent = "— " + poem.author + " (" + poem.id + ")";
+
+      const nav = document.createElement("div");
+      nav.className = "poem-nav";
+      const idx = POEMS.findIndex((p) => p.id === poem.id);
+      if (idx > 0) {
+        const prevBtn = document.createElement("button");
+        prevBtn.type = "button";
+        prevBtn.className = "btn-pill";
+        prevBtn.textContent = "← 이전 시";
+        prevBtn.addEventListener("click", () => selectPoem(POEMS[idx - 1].id, false));
+        nav.appendChild(prevBtn);
+      }
+      if (idx < POEMS.length - 1) {
+        const nextBtn = document.createElement("button");
+        nextBtn.type = "button";
+        nextBtn.className = "btn-pill";
+        nextBtn.textContent = "다음 시 →";
+        nextBtn.addEventListener("click", () => selectPoem(POEMS[idx + 1].id, false));
+        nav.appendChild(nextBtn);
+      }
+
+      footer.appendChild(sig);
+      footer.appendChild(nav);
+
+      readerPanelEl.appendChild(header);
+      if (noteBox) {
+        readerPanelEl.appendChild(noteBox);
+      }
+      readerPanelEl.appendChild(body);
+      readerPanelEl.appendChild(tools);
+      readerPanelEl.appendChild(footer);
+    }
+
+    /* ---------- 검색 · 글자 · 테마 ---------- */
+
+    searchInputEl.addEventListener("input", (e) => {
+      query = e.target.value;
+      renderList();
+    });
+
+    document.querySelectorAll("[data-size]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const size = btn.getAttribute("data-size");
+        document.documentElement.style.setProperty("--poem-size", size + "px");
+        document.querySelectorAll("[data-size]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        try {
+          localStorage.setItem("poem_font_size", size);
+        } catch (_) {}
+        gtag("event", "font_size_change", { size: size });
+      });
+    });
+
+    function applyTheme(theme) {
+      if (theme === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+        themeToggleEl.textContent = "☀️ 밝게";
+      } else {
+        document.documentElement.setAttribute("data-theme", "light");
+        themeToggleEl.textContent = "🌙 어둡게";
+      }
+    }
+
+    themeToggleEl.addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme");
+      const next = current === "dark" ? "light" : "dark";
+      applyTheme(next);
+      try {
+        localStorage.setItem("poem_theme", next);
+      } catch (_) {}
+    });
+
+    try {
+      const savedSize = localStorage.getItem("poem_font_size");
+      if (savedSize === "20" || savedSize === "24") {
+        document.documentElement.style.setProperty("--poem-size", savedSize + "px");
+        document.querySelectorAll("[data-size]").forEach((b) => {
+          b.classList.toggle("active", b.getAttribute("data-size") === savedSize);
+        });
+      }
+      const savedTheme = localStorage.getItem("poem_theme");
+      if (savedTheme) {
+        applyTheme(savedTheme);
+      }
+    } catch (_) {}
+
+    /* ---------- 해시 라우팅 ---------- */
+
+    function applyHash(scroll) {
+      const raw = decodeURIComponent((location.hash || "").replace(/^#/, "")).trim();
+      if (!raw) return false;
+      if (raw === "profile") {
+        switchTab("profile");
+        return true;
+      }
+      const found = POEMS.find((p) => p.id === raw);
+      if (found) {
+        switchTab("poems");
+        activeId = found.id;
+        noteOpen = false;
+        renderList();
+        renderReader();
+        if (scroll) {
+          readerPanelEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+        return true;
+      }
+      return false;
+    }
+
+    window.addEventListener("hashchange", () => applyHash(false));
+    window.addEventListener("popstate", () => applyHash(false));
+
+    /* ---------- 시 이미지 카드 (Canvas) ---------- */
+
+    const CARD = {
+      width: 1080,
+      pad: 92,
+      font: 38,
+      lineHeight: 1.86,
+      stanzaGap: 0.95
+    };
+    const BODY_TOP = 440;
+    const measureCtx = document.createElement("canvas").getContext("2d");
+
+    function wrapText(ctx, text, maxWidth) {
+      if (!text) return [""];
+      if (ctx.measureText(text).width <= maxWidth) return [text];
+      const lines = [];
+      let current = "";
+      const chars = Array.from(text);
+      for (let i = 0; i < chars.length; i++) {
+        const test = current + chars[i];
+        if (current && ctx.measureText(test).width > maxWidth) {
+          const spaceAt = current.lastIndexOf(" ");
+          if (spaceAt > 0) {
+            lines.push(current.slice(0, spaceAt));
+            current = current.slice(spaceAt + 1) + chars[i];
+          } else {
+            lines.push(current);
+            current = chars[i];
+          }
+        } else {
+          current = test;
+        }
+      }
+      if (current) lines.push(current);
+      return lines;
+    }
+
+    function loadImage(src) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = () => reject(new Error("이미지를 불러오지 못했습니다."));
+        img.src = src;
+      });
+    }
+
+    async function ensureFonts() {
+      if (!document.fonts || !document.fonts.load) return;
+      try {
+        await Promise.all([
+          document.fonts.load('700 66px Hahmlet', '난행복한남자 시집'),
+          document.fonts.load('600 30px Hahmlet', '난행복한남자'),
+          document.fonts.load('400 38px Hahmlet', '가나다라마바사아자차카타파하 버들강아지 가뭄과 우산'),
+          document.fonts.load('600 25px Pretendard', '詩 · NO. 001010'),
+          document.fonts.load('400 25px Pretendard', '지은이 · 난 행복한 남자')
+        ]);
+      } catch (_) {}
+      try {
+        await document.fonts.ready;
+      } catch (_) {}
+    }
+
+    function layoutCard(poem) {
+      const maxWidth = CARD.width - CARD.pad * 2;
+      const lineH = Math.round(CARD.font * CARD.lineHeight);
+      const gap = Math.round(CARD.font * CARD.stanzaGap);
+      measureCtx.font = "400 " + CARD.font + "px Hahmlet, 'Noto Serif KR', serif";
+      const rows = [];
+      let y = BODY_TOP;
+      let lastBaseline = y;
+      poem.stanzas.forEach((stanza, si) => {
+        stanza.split("\n").forEach((rawLine) => {
+          const wrapped = wrapText(measureCtx, rawLine.trim(), maxWidth);
+          wrapped.forEach((txt) => {
+            rows.push({ text: txt, y: y });
+            lastBaseline = y;
+            y += lineH;
+          });
+        });
+        if (si < poem.stanzas.length - 1) y += gap;
+      });
+      const height = Math.round(lastBaseline + 300);
+      return { rows: rows, lastBaseline: lastBaseline, height: height, lineH: lineH };
+    }
+
+    async function buildPoemCard(poem) {
+      await ensureFonts();
+      const layout = layoutCard(poem);
+      const W = CARD.width;
+      const H = layout.height;
+
+      const canvas = document.createElement("canvas");
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext("2d");
+
+      const paper = "#f7f2e7";
+      ctx.fillStyle = paper;
+      ctx.fillRect(0, 0, W, H);
+
+      if (poem.bg) {
+        try {
+          const bg = await loadImage(poem.bg);
+          const drawH = Math.round((W * bg.height) / bg.width);
+          ctx.drawImage(bg, 0, 0, W, drawH);
+          if (drawH < H) {
+            const fadeStart = Math.max(0, drawH - 340);
+            const fade = ctx.createLinearGradient(0, fadeStart, 0, drawH);
+            fade.addColorStop(0, "rgba(247, 242, 231, 0)");
+            fade.addColorStop(1, "rgba(247, 242, 231, 1)");
+            ctx.fillStyle = fade;
+            ctx.fillRect(0, fadeStart, W, drawH - fadeStart);
+            ctx.fillStyle = paper;
+            ctx.fillRect(0, drawH, W, H - drawH);
+          }
+        } catch (_) {}
+      }
+
+      // 한지 톤 반투명 오버레이
+      const wash = ctx.createLinearGradient(0, 0, 0, H);
+      wash.addColorStop(0, "rgba(252, 249, 243, 0.62)");
+      wash.addColorStop(0.5, "rgba(252, 249, 243, 0.74)");
+      wash.addColorStop(1, "rgba(252, 249, 243, 0.9)");
+      ctx.fillStyle = wash;
+      ctx.fillRect(0, 0, W, H);
+
+      // 테두리
+      ctx.strokeStyle = "rgba(92, 115, 81, 0.3)";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(38, 38, W - 76, H - 76);
+
+      const ink = "#2a2521";
+      const sage = "#5c7351";
+      const muted = "#766d63";
+
+      // 시 번호
+      ctx.fillStyle = sage;
+      ctx.font = "600 25px Pretendard, -apple-system, sans-serif";
+      if ("letterSpacing" in ctx) ctx.letterSpacing = "3px";
+      ctx.textAlign = "left";
+      ctx.fillText("詩 · NO. " + poem.id, CARD.pad, 132);
+      if ("letterSpacing" in ctx) ctx.letterSpacing = "0px";
+
+      // 제목
+      ctx.fillStyle = ink;
+      ctx.font = "700 66px Hahmlet, 'Noto Serif KR', serif";
+      ctx.fillText(poem.title, CARD.pad, 228);
+
+      // 지은이
+      ctx.fillStyle = muted;
+      ctx.font = "400 25px Pretendard, -apple-system, sans-serif";
+      ctx.fillText("지은이 · " + poem.author, CARD.pad, 292);
+
+      // 구분선
+      ctx.strokeStyle = "rgba(92, 115, 81, 0.55)";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(CARD.pad, 352);
+      ctx.lineTo(CARD.pad + 120, 352);
+      ctx.stroke();
+
+      // 본문
+      ctx.fillStyle = ink;
+      ctx.font = "400 " + CARD.font + "px Hahmlet, 'Noto Serif KR', serif";
+      ctx.textAlign = "left";
+      layout.rows.forEach((row) => {
+        ctx.fillText(row.text, CARD.pad, row.y);
+      });
+
+      // 서명
+      ctx.textAlign = "right";
+      ctx.fillStyle = sage;
+      ctx.font = "600 32px Hahmlet, 'Noto Serif KR', serif";
+      ctx.fillText("— " + poem.author, W - CARD.pad, layout.lastBaseline + 150);
+
+      // 하단 안내
+      ctx.fillStyle = "rgba(118, 109, 99, 0.85)";
+      ctx.font = "400 21px Pretendard, -apple-system, sans-serif";
+      ctx.fillText("난행복한남자 시집 · yuriview.github.io/happyman", W - CARD.pad, layout.lastBaseline + 208);
+
+      return canvas;
+    }
+
+    function cardFileName(poem) {
+      const safeTitle = poem.title.replace(/[\\/:*?"<>|\s]/g, "");
+      return "난행복한남자_" + safeTitle + "_" + poem.id + ".png";
+    }
+
+    function openImageModal(blobUrl, fileName, autoDownload) {
+      imgModalImgEl.src = blobUrl;
+      imgDownloadEl.href = blobUrl;
+      imgDownloadEl.setAttribute("download", fileName);
+      imgModalTipEl.textContent = isInAppBrowser
+        ? "아래 이미지를 길게 눌러 ‘사진 저장’을 선택하시면 휴대폰에 저장돼요. 잘 안 되면 ‘PNG로 저장’ 버튼을 눌러 주세요."
+        : "‘PNG로 저장’을 누르면 파일로 내려받아요. 휴대폰에서는 이미지를 길게 눌러 저장할 수도 있어요.";
+      imgModalEl.hidden = false;
+      document.body.classList.add("modal-open");
+
+      if (autoDownload) {
+        const a = document.createElement("a");
+        a.href = blobUrl;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      }
+    }
+
+    function closeImageModal() {
+      imgModalEl.hidden = true;
+      document.body.classList.remove("modal-open");
+    }
+
+    let currentCardUrl = null;
+
+    async function savePoemImage(poem, btn) {
+      const original = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "이미지 만드는 중...";
+      try {
+        await ensureFonts();
+        const canvas = await buildPoemCard(poem);
+        const fileName = cardFileName(poem);
+        const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+        if (!blob) throw new Error("이미지를 만들지 못했습니다.");
+
+        if (currentCardUrl) {
+          URL.revokeObjectURL(currentCardUrl);
+          currentCardUrl = null;
+        }
+        currentCardUrl = URL.createObjectURL(blob);
+
+        openImageModal(currentCardUrl, fileName, !isInAppBrowser);
+        toast("시 이미지 카드를 만들었어요");
+        gtag("event", "poem_card_save", { poem_id: poem.id, poem_title: poem.title });
+      } catch (err) {
+        console.error(err);
+        toast("이미지를 만들지 못했어요. 잠시 후 다시 시도해 주세요.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = original;
+      }
+    }
+
+    document.getElementById("imgModalClose").addEventListener("click", closeImageModal);
+    document.getElementById("imgModalClose2").addEventListener("click", closeImageModal);
+    imgModalEl.addEventListener("click", (e) => {
+      if (e.target === imgModalEl) closeImageModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !imgModalEl.hidden) closeImageModal();
+    });
+    imgDownloadEl.addEventListener("click", () => {
+      gtag("event", "poem_card_download", { file_name: imgDownloadEl.getAttribute("download") });
+    });
+
+    /* ---------- 시작 ---------- */
+
+    renderList();
+    renderReader();
+
+    const routed = applyHash(false);
+    if (!routed) {
+      try {
+        history.replaceState(null, "", "#" + activeId);
+      } catch (_) {}
+    }
+
+    gtag("event", "poem_view", { poem_id: activeId, poem_title: currentPoem().title });
+  </script>
+</body>
+</html>
