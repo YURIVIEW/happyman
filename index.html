@@ -688,6 +688,150 @@
       font-weight: 700;
     }
 
+    /* ---------- 방명록 ---------- */
+    .guestbook-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    @media (min-width: 700px) {
+      .guestbook-card {
+        padding: 34px 36px;
+      }
+    }
+
+    .guestbook-head {
+      margin-bottom: 20px;
+    }
+
+    .guestbook-title {
+      font-family: 'Hahmlet', serif;
+      font-size: 25px;
+      font-weight: 700;
+      margin: 0 0 6px;
+    }
+
+    .guestbook-sub {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    .guestbook-form {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .guestbook-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 700px) {
+      .guestbook-row {
+        grid-template-columns: 160px 1fr auto;
+        align-items: center;
+      }
+    }
+
+    .gb-input {
+      width: 100%;
+      padding: 13px 15px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 16px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .gb-input:focus {
+      border-color: var(--accent);
+    }
+
+    .gb-submit {
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 13px 20px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+
+    .gb-submit:disabled {
+      opacity: 0.65;
+      cursor: default;
+    }
+
+    .gb-hint {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .gb-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .gb-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+
+    .gb-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .gb-author {
+      font-weight: 700;
+      font-size: 15.5px;
+      color: var(--accent);
+    }
+
+    .gb-date {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .gb-msg {
+      font-family: 'Hahmlet', serif;
+      font-size: calc(var(--poem-size) - 2px);
+      line-height: 1.7;
+      color: var(--text);
+      margin: 0;
+      word-break: keep-all;
+    }
+
+    .gb-count {
+      font-weight: 400;
+      font-size: 0.92em;
+      opacity: 0.9;
+    }
+
     /* 토스트 */
     .toast {
       position: fixed;
@@ -836,6 +980,7 @@
       <nav class="nav-tabs" aria-label="메뉴">
         <button type="button" class="nav-tab active" id="tabPoems">📖 시집 보기</button>
         <button type="button" class="nav-tab" id="tabProfile">👤 시인 소개</button>
+        <button type="button" class="nav-tab" id="tabGuestbook">✍️ 방명록 <span class="gb-count" id="gbCountBadge" hidden></span></button>
       </nav>
     </header>
 
@@ -860,6 +1005,25 @@
         </ul>
         <button type="button" class="nav-tab active" id="goPoemsBtn">📖 시 읽으러 가기</button>
       </div>
+    </section>
+
+    <section class="guestbook-card" id="guestbookSection" hidden>
+      <div class="guestbook-head">
+        <div class="profile-kicker">GUESTBOOK</div>
+        <h2 class="guestbook-title">시집 방명록</h2>
+        <p class="guestbook-sub">시를 읽고 느낀 마음을 한 줄로 남겨 주세요. 로그인 없이 이름과 한 마디만 적으면 바로 올라갑니다.</p>
+      </div>
+
+      <form class="guestbook-form" id="gbForm">
+        <div class="guestbook-row">
+          <input type="text" class="gb-input" id="gbName" maxlength="20" placeholder="이름 (예: 김철수)" required />
+          <input type="text" class="gb-input" id="gbMsg" maxlength="120" placeholder="시집에 남길 한 줄 응원이나 감상을 적어 주세요" required />
+          <button type="submit" class="gb-submit" id="gbSubmit">✍️ 남기기</button>
+        </div>
+        <p class="gb-hint">✓ 이름은 20자, 내용은 120자까지 적을 수 있어요. 남긴 글은 시인에게 그대로 전해집니다.</p>
+      </form>
+
+      <div class="gb-list" id="gbList"></div>
     </section>
 
     <div class="layout" id="poemsLayout">
@@ -953,6 +1117,7 @@
 
     const SITE_TITLE = "난행복한남자 시집";
     const SITE_URL = "https://yuriview.github.io/happyman/";
+    const GUESTBOOK_API_URL = "https://script.google.com/macros/s/AKfycbxwQGSg3aSRqH4gm12AzgWJlQ4JvyzYQkWzrIFTWQbmAyTK2FYB2D3nzuSWMPotF1V8/exec";
 
     let activeId = POEMS[POEMS.length - 1].id;
     let query = "";
@@ -971,6 +1136,14 @@
     const profileSectionEl = document.getElementById("profileSection");
     const poemsLayoutEl = document.getElementById("poemsLayout");
     const goPoemsBtnEl = document.getElementById("goPoemsBtn");
+    const tabGuestbookEl = document.getElementById("tabGuestbook");
+    const guestbookSectionEl = document.getElementById("guestbookSection");
+    const gbFormEl = document.getElementById("gbForm");
+    const gbNameEl = document.getElementById("gbName");
+    const gbMsgEl = document.getElementById("gbMsg");
+    const gbSubmitEl = document.getElementById("gbSubmit");
+    const gbListEl = document.getElementById("gbList");
+    const gbCountBadgeEl = document.getElementById("gbCountBadge");
     const toastEl = document.getElementById("toast");
     const imgModalEl = document.getElementById("imgModal");
     const imgModalImgEl = document.getElementById("imgModalImg");
@@ -1062,16 +1235,22 @@
 
     function switchTab(view, updateHash) {
       const showProfile = view === "profile";
+      const showGuestbook = view === "guestbook";
       profileSectionEl.hidden = !showProfile;
-      poemsLayoutEl.hidden = showProfile;
+      guestbookSectionEl.hidden = !showGuestbook;
+      poemsLayoutEl.hidden = showProfile || showGuestbook;
       tabProfileEl.classList.toggle("active", showProfile);
-      tabPoemsEl.classList.toggle("active", !showProfile);
+      tabGuestbookEl.classList.toggle("active", showGuestbook);
+      tabPoemsEl.classList.toggle("active", !showProfile && !showGuestbook);
       if (updateHash) {
-        setHash(showProfile ? "profile" : activeId);
+        setHash(showProfile ? "profile" : showGuestbook ? "guestbook" : activeId);
       }
       document.title = showProfile
         ? "시인 소개 — " + SITE_TITLE
-        : currentPoem().title + " — " + SITE_TITLE;
+        : showGuestbook
+          ? "방명록 — " + SITE_TITLE
+          : currentPoem().title + " — " + SITE_TITLE;
+      if (showGuestbook) loadGuestbook(false);
     }
 
     function setHash(value) {
@@ -1086,7 +1265,105 @@
 
     tabPoemsEl.addEventListener("click", () => switchTab("poems", true));
     tabProfileEl.addEventListener("click", () => switchTab("profile", true));
+    tabGuestbookEl.addEventListener("click", () => switchTab("guestbook", true));
     goPoemsBtnEl.addEventListener("click", () => switchTab("poems", true));
+
+    /* ---------- 방명록 ---------- */
+
+    let gbLoaded = false;
+
+    function gbFill(text) {
+      gbListEl.textContent = "";
+      const empty = document.createElement("div");
+      empty.className = "empty-state";
+      empty.textContent = text;
+      gbListEl.appendChild(empty);
+    }
+
+    function renderGuestbook(entries) {
+      gbListEl.textContent = "";
+      if (!entries || entries.length === 0) {
+        gbCountBadgeEl.textContent = "";
+        gbCountBadgeEl.hidden = true;
+        gbFill("첫 번째 방명록을 남겨 주세요.");
+        return;
+      }
+      gbCountBadgeEl.textContent = "(" + entries.length + ")";
+      gbCountBadgeEl.hidden = false;
+      entries.forEach((item) => {
+        const card = document.createElement("div");
+        card.className = "gb-item";
+
+        const top = document.createElement("div");
+        top.className = "gb-item-top";
+
+        const author = document.createElement("span");
+        author.className = "gb-author";
+        author.textContent = item.name;
+
+        const date = document.createElement("span");
+        date.className = "gb-date";
+        date.textContent = item.date;
+
+        const msg = document.createElement("p");
+        msg.className = "gb-msg";
+        msg.textContent = item.msg;
+
+        top.appendChild(author);
+        top.appendChild(date);
+        card.appendChild(top);
+        card.appendChild(msg);
+        gbListEl.appendChild(card);
+      });
+    }
+
+    async function loadGuestbook(force) {
+      if (gbLoaded && !force) return;
+      gbFill("방명록을 불러오는 중...");
+      try {
+        const res = await fetch(GUESTBOOK_API_URL + "?t=" + Date.now(), { method: "GET", cache: "no-store" });
+        const data = await res.json();
+        if (!data || !data.ok) throw new Error("guestbook load failed");
+        gbLoaded = true;
+        renderGuestbook(data.entries || []);
+      } catch (err) {
+        console.error(err);
+        gbFill("방명록을 불러오지 못했어요. 잠시 후 다시 열어 주세요.");
+      }
+    }
+
+    gbFormEl.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = gbNameEl.value.trim();
+      const msg = gbMsgEl.value.trim();
+      if (!name || !msg) {
+        toast("이름과 한 줄 내용을 모두 적어 주세요.");
+        return;
+      }
+      const original = gbSubmitEl.textContent;
+      gbSubmitEl.disabled = true;
+      gbSubmitEl.textContent = "남기는 중...";
+      try {
+        const res = await fetch(GUESTBOOK_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ name: name, msg: msg })
+        });
+        const data = await res.json();
+        if (!data || !data.ok) throw new Error("guestbook save failed");
+        gbNameEl.value = "";
+        gbMsgEl.value = "";
+        gtag("event", "guestbook_submit");
+        toast("방명록을 남겼어요. 고맙습니다!");
+        await loadGuestbook(true);
+      } catch (err) {
+        console.error(err);
+        toast("방명록을 남기지 못했어요. 잠시 후 다시 시도해 주세요.");
+      } finally {
+        gbSubmitEl.disabled = false;
+        gbSubmitEl.textContent = original;
+      }
+    });
 
     /* ---------- 사이드바 ---------- */
 
@@ -1360,6 +1637,10 @@
       if (!raw) return false;
       if (raw === "profile") {
         switchTab("profile");
+        return true;
+      }
+      if (raw === "guestbook") {
+        switchTab("guestbook");
         return true;
       }
       const found = POEMS.find((p) => p.id === raw);
