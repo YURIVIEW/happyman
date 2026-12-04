@@ -1069,9 +1069,9 @@
       if (updateHash) {
         setHash(showProfile ? "profile" : activeId);
       }
-      if (showProfile) {
-        document.title = "시인 소개 — " + SITE_TITLE;
-      }
+      document.title = showProfile
+        ? "시인 소개 — " + SITE_TITLE
+        : currentPoem().title + " — " + SITE_TITLE;
     }
 
     function setHash(value) {
