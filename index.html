@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>난행복한남자 시집 — 최신일 시인</title>
-  <meta name="description" content="최신일 시인(필명 난 행복한 남자)의 온라인 시집. 사계절의 숨결과 삶의 온기를 담은 시 「버들 강아지」, 「가뭄과 우산」과 작가노트를 만나 보세요." />
+  <meta name="description" content="최신일 시인(필명 난 행복한 남자)의 온라인 시집. 사계절의 숨결과 삶의 온기를 담은 시 「버들 강아지」, 「가뭄과 우산」, 「가을 소나기」와 작가노트를 만나 보세요." />
   <meta name="author" content="최신일 (난 행복한 남자)" />
   <meta name="theme-color" content="#5C7351" />
   <link rel="canonical" href="https://yuriview.github.io/happyman/" />
@@ -14,7 +14,7 @@
   <meta property="og:site_name" content="난행복한남자 시집" />
   <meta property="og:locale" content="ko_KR" />
   <meta property="og:title" content="난행복한남자 시집 — 최신일 시인" />
-  <meta property="og:description" content="사계절의 숨결과 삶의 온기를 담은 온라인 시집. 「버들 강아지」, 「가뭄과 우산」과 작가노트." />
+  <meta property="og:description" content="사계절의 숨결과 삶의 온기를 담은 온라인 시집. 「버들 강아지」, 「가뭄과 우산」, 「가을 소나기」와 작가노트." />
   <meta property="og:url" content="https://yuriview.github.io/happyman/" />
   <meta property="og:image" content="https://yuriview.github.io/happyman/og-image.png" />
   <meta property="og:image:width" content="1200" />
@@ -63,7 +63,7 @@
       --accent-soft: rgba(92, 115, 81, 0.12);
       --border: #e6dfd3;
       --shadow: 0 8px 28px rgba(42, 37, 33, 0.06);
-      --poem-size: 20px;
+      --poem-size: 23px;
       --poem-line: 1.92;
     }
 
@@ -354,9 +354,9 @@
       inset: 0;
       background: linear-gradient(
         180deg,
-        rgba(252, 249, 243, 0.78) 0%,
-        rgba(252, 249, 243, 0.72) 60%,
-        rgba(252, 249, 243, 0.84) 100%
+        rgba(252, 249, 243, 0.58) 0%,
+        rgba(252, 249, 243, 0.5) 60%,
+        rgba(252, 249, 243, 0.64) 100%
       );
       pointer-events: none;
       z-index: 0;
@@ -366,9 +366,9 @@
       :root:not([data-theme="light"]) .reader.has-bg::before {
         background: linear-gradient(
           180deg,
-          rgba(28, 26, 23, 0.82) 0%,
-          rgba(28, 26, 23, 0.78) 60%,
-          rgba(28, 26, 23, 0.88) 100%
+          rgba(28, 26, 23, 0.72) 0%,
+          rgba(28, 26, 23, 0.66) 60%,
+          rgba(28, 26, 23, 0.78) 100%
         );
       }
     }
@@ -376,9 +376,9 @@
     :root[data-theme="dark"] .reader.has-bg::before {
       background: linear-gradient(
         180deg,
-        rgba(28, 26, 23, 0.82) 0%,
-        rgba(28, 26, 23, 0.78) 60%,
-        rgba(28, 26, 23, 0.88) 100%
+        rgba(28, 26, 23, 0.72) 0%,
+        rgba(28, 26, 23, 0.66) 60%,
+        rgba(28, 26, 23, 0.78) 100%
       );
     }
 
@@ -506,8 +506,8 @@
 
     .author-note-body {
       font-family: 'Hahmlet', serif;
-      font-size: 16.5px;
-      line-height: 1.85;
+      font-size: 18px;
+      line-height: 1.9;
       color: var(--text);
       white-space: pre-line;
       word-break: keep-all;
@@ -972,8 +972,8 @@
           <p class="hero-sub">사계절의 숨결과 삶의 온기를 담은 온라인 시집</p>
         </div>
         <div class="controls" aria-label="보기 설정">
-          <button type="button" class="btn-pill active" data-size="20">글자 보통</button>
-          <button type="button" class="btn-pill" data-size="24">글자 크게</button>
+          <button type="button" class="btn-pill active" data-size="23">글자 보통</button>
+          <button type="button" class="btn-pill" data-size="28">글자 크게</button>
           <button type="button" class="btn-pill" id="themeToggle">🌙 어둡게</button>
         </div>
       </div>
@@ -1111,6 +1111,25 @@
           "날마다\n버티는 절박함을\n여름 한철 목마름으로\n밤새도록 곱씹었더니",
           "너와 나의\n그 자리에는",
           "빗물도 말랐더라"
+        ]
+      },
+      {
+        id: "201001",
+        title: "가을 소나기",
+        author: "난 행복한 남자",
+        bg: "autumn-shower-bg.png",
+        stanzas: [
+          "후두둑\n후두둑",
+          "아우성치는 소리에\n깜짝 놀라 창문을 열어보니",
+          "우산도 없이 멀건 대낮에\n번개와 천둥을 앞세우고\n찾아온 그대",
+          "제아무리\n무질서한 세상이라지만",
+          "세상을 살다 보면\n행복은 생각하기 나름이라 했는데",
+          "굶주린 탐욕의 소리 뒤엉켜\n길모퉁이를 돌고 돌아\n찾아올 줄이야",
+          "꿈속에서도\n생각지 못했기에",
+          "오늘따라\n울부짖는 그대 모습이\n유난히 애처롭습니다",
+          "그대를 위해\n오곡백과 풍요롭게 익어가는\n행복의 집을",
+          "늦가을 해 질 녘에\n걸어 두었으니",
+          "어서 들어오십시오"
         ]
       }
     ];
@@ -1618,10 +1637,12 @@
 
     try {
       const savedSize = localStorage.getItem("poem_font_size");
-      if (savedSize === "20" || savedSize === "24") {
-        document.documentElement.style.setProperty("--poem-size", savedSize + "px");
+      const legacySizeMap = { "20": "23", "24": "28" };
+      const normalizedSize = legacySizeMap[savedSize] || savedSize;
+      if (normalizedSize === "23" || normalizedSize === "28") {
+        document.documentElement.style.setProperty("--poem-size", normalizedSize + "px");
         document.querySelectorAll("[data-size]").forEach((b) => {
-          b.classList.toggle("active", b.getAttribute("data-size") === savedSize);
+          b.classList.toggle("active", b.getAttribute("data-size") === normalizedSize);
         });
       }
       const savedTheme = localStorage.getItem("poem_theme");
