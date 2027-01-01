@@ -957,6 +957,55 @@
       font-family: inherit;
     }
 
+
+    /* 권(권 탭 · 권 그룹) — 권이 2개 이상일 때만 표시 */
+    .volume-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      margin-bottom: 10px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .volume-tab {
+      flex: 0 0 auto;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .volume-tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .volume-tab.volume-title-chip {
+      cursor: default;
+    }
+
+    .volume-group-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+      padding: 4px 2px 0;
+      word-break: keep-all;
+    }
+
+    .volume-group-label:not(:first-child) {
+      margin-top: 4px;
+    }
+
     [hidden] {
       display: none !important;
     }
@@ -1036,6 +1085,7 @@
           </button>
         </div>
         <div class="sidebar-body">
+          <div class="volume-tabs" id="volumeTabs" hidden></div>
           <input
             type="search"
             class="search-box"
@@ -1071,7 +1121,7 @@
   </div>
 
   <script>
-    const POEMS = [
+    const STATIC_POEMS = [
       {
         id: "001010",
         title: "버들 강아지",
@@ -1394,6 +1444,219 @@
     const SITE_URL = "https://yuriview.github.io/happyman/";
     const GUESTBOOK_API_URL = "https://script.google.com/macros/s/AKfycbxwQGSg3aSRqH4gm12AzgWJlQ4JvyzYQkWzrIFTWQbmAyTK2FYB2D3nzuSWMPotF1V8/exec";
 
+    /* ============================================================
+       구글 시트 원고함 연동 (2027-01 개편)
+       - APPS_SCRIPT_URL 이 비어 있으면 아래 STATIC_POEMS(기존 16편)로만 동작합니다.
+       - Apps Script 웹 앱을 배포해 나온 주소(.../exec)를 APPS_SCRIPT_URL 에 넣으면
+         시트의 최신 원고를 불러와 자동으로 갱신합니다.
+         (localStorage 캐시로 깜빡임을 줄이고, 실패하면 기존 화면을 그대로 유지)
+       ============================================================ */
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzEkKj5GTQGi8vKYMlEoyZOfYDJz4tHkRVq84bAb4bgSvXjWixUR7xGkwGOzKrxRzCe-w/exec"; // 배포된 Apps Script 웹 앱 (2027-01-01)
+    const AUTHOR_NAME = "난 행복한 남자";
+    const CATALOG_CACHE_KEY = "happyman_catalog_v2";
+    const CATALOG_CACHE_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000; // 7일
+
+    let POEMS = [];
+    let VOLUMES = [];
+    let selectedVolume = "all";
+    let catalogSyncing = false;
+
+    function pad2(n) {
+      return (n < 10 ? "0" : "") + n;
+    }
+
+    /* 6자리 id(YYMMDD)에서 날짜 유도 — 시트 `날짜` 칸이 비었을 때만 씀 */
+    function dateFromId(id) {
+      var m = /^(\d{2})(\d{2})(\d{2})$/.exec(String(id || ""));
+      if (!m) return "";
+      var yy = parseInt(m[1], 10);
+      var mm = parseInt(m[2], 10);
+      var dd = parseInt(m[3], 10);
+      var year = yy >= 50 ? 1900 + yy : 2000 + yy;
+      var d = new Date(Date.UTC(year, mm - 1, dd));
+      if (d.getUTCFullYear() !== year || d.getUTCMonth() !== mm - 1 || d.getUTCDate() !== dd) return "";
+      return year + "-" + pad2(mm) + "-" + pad2(dd);
+    }
+
+    function uniqueList(arr) {
+      var out = [];
+      arr.forEach(function (item) {
+        var v = String(item == null ? "" : item).trim();
+        if (v && out.indexOf(v) < 0) out.push(v);
+      });
+      return out;
+    }
+
+    function computeVolumes(poems) {
+      var map = {};
+      var list = [];
+      poems.forEach(function (p) {
+        var v = Number(p.volume) || 1;
+        if (!map[v]) {
+          map[v] = { volume: v, title: "", count: 0, label: "" };
+          list.push(map[v]);
+        }
+        map[v].count++;
+        if (!map[v].title && p.volumeTitle) map[v].title = p.volumeTitle;
+      });
+      list.sort(function (a, b) { return a.volume - b.volume; });
+      list.forEach(function (v) {
+        v.label = v.volume + "권" + (v.title ? " · " + v.title : "");
+      });
+      return list;
+    }
+
+    function volumeLabelOf(poem) {
+      var v = Number(poem.volume) || 1;
+      for (var i = 0; i < VOLUMES.length; i++) {
+        if (VOLUMES[i].volume === v) return VOLUMES[i].label;
+      }
+      return v + "권";
+    }
+
+    /* 기존 정적 16편 → 연동 데이터와 같은 모양으로 (권=1, 순서=1~16) */
+    function normalizeStaticPoems() {
+      return STATIC_POEMS.map(function (p, i) {
+        var bgName = p.bg || "";
+        return {
+          id: String(p.id),
+          title: p.title,
+          author: p.author || AUTHOR_NAME,
+          bg: bgName,
+          bgCandidates: bgName ? [bgName] : [],
+          bgName: bgName,
+          noteTitle: p.noteTitle || ("작가노트 — 〈" + p.title + "〉"),
+          note: p.note || "",
+          stanzas: p.stanzas || [],
+          volume: 1,
+          volumeTitle: "",
+          order: i + 1,
+          date: dateFromId(p.id)
+        };
+      });
+    }
+
+    function stripBlankEdges(text) {
+      return String(text == null ? "" : text)
+        .replace(/\r\n?/g, "\n")
+        .replace(/^(?:[ \t]*\n)+/, "")
+        .replace(/(?:\n[ \t]*)+$/, "");
+    }
+
+    /* 시트 API 응답의 시 1편 → 화면용 객체 */
+    function mapApiPoem(raw, index) {
+      var title = String(raw.title == null ? "" : raw.title).trim();
+      var body = stripBlankEdges(raw.body);
+      var stanzas = body ? body.split(/\n[ \t]*\n+/) : [];
+      var cands = uniqueList([raw.bgUrl, raw.bgUrlAlt, raw.bgFallback]);
+      return {
+        id: String(raw.id == null ? "" : raw.id).trim(),
+        title: title,
+        author: AUTHOR_NAME,
+        bg: cands.length ? cands[0] : "",
+        bgCandidates: cands,
+        bgName: String(raw.bgName || ""),
+        noteTitle: "작가노트 — 〈" + title + "〉",
+        note: stripBlankEdges(raw.note),
+        stanzas: stanzas,
+        volume: Number(raw.volume) || 1,
+        volumeTitle: String(raw.volumeTitle == null ? "" : raw.volumeTitle).trim(),
+        order: Number(raw.order) || (index + 1),
+        date: String(raw.date == null ? "" : raw.date).trim()
+      };
+    }
+
+    function mapApiPoems(rawPoems) {
+      var mapped = [];
+      var seen = {};
+      (rawPoems || []).forEach(function (raw, i) {
+        if (!raw) return;
+        var p = mapApiPoem(raw, i);
+        if (!p.id || !p.title) return;
+        if (seen[p.id]) return;
+        seen[p.id] = true;
+        mapped.push(p);
+      });
+      mapped.sort(function (a, b) {
+        if (a.volume !== b.volume) return a.volume - b.volume;
+        if (a.order !== b.order) return a.order - b.order;
+        return 0;
+      });
+      return mapped;
+    }
+
+    function readCachedCatalog() {
+      try {
+        var text = localStorage.getItem(CATALOG_CACHE_KEY);
+        if (!text) return null;
+        var cached = JSON.parse(text);
+        if (!cached || !Array.isArray(cached.poems) || !cached.poems.length) return null;
+        if (cached.savedAt && (Date.now() - cached.savedAt) > CATALOG_CACHE_MAX_AGE_MS) return null;
+        return cached.poems;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function saveCachedCatalog(rawPoems) {
+      try {
+        localStorage.setItem(CATALOG_CACHE_KEY, JSON.stringify({ savedAt: Date.now(), poems: rawPoems }));
+      } catch (_) {}
+    }
+
+    /* 시트에서 받은 원고를 화면에 반영 */
+    function applyCatalog(rawPoems) {
+      var mapped = mapApiPoems(rawPoems);
+      if (!mapped.length) return false;
+      var sameAsNow = false;
+      try { sameAsNow = JSON.stringify(mapped) === JSON.stringify(POEMS); } catch (_) {}
+      POEMS = mapped;
+      VOLUMES = computeVolumes(POEMS);
+      if (selectedVolume !== "all" && !VOLUMES.some(function (v) { return v.volume === Number(selectedVolume); })) {
+        selectedVolume = "all";
+      }
+      if (!POEMS.some(function (p) { return p.id === activeId; })) {
+        activeId = POEMS[POEMS.length - 1].id;
+      }
+      renderVolumeTabs();
+      if (!sameAsNow) {
+        renderList();
+        renderReader();
+        var rawHash = decodeURIComponent((location.hash || "").replace(/^#/, "")).trim();
+        if (rawHash && rawHash !== "profile" && rawHash !== "guestbook") applyHash(false);
+      }
+      return true;
+    }
+
+    /* APPS_SCRIPT_URL 이 설정돼 있을 때만 조용히 시트 원고함을 불러옴 */
+    function syncCatalogFromSheet() {
+      if (!APPS_SCRIPT_URL || catalogSyncing) return;
+      catalogSyncing = true;
+      var sep = APPS_SCRIPT_URL.indexOf("?") >= 0 ? "&" : "?";
+      fetch(APPS_SCRIPT_URL + sep + "t=" + Date.now(), { method: "GET", cache: "no-store" })
+        .then(function (res) { return res.json(); })
+        .then(function (data) {
+          catalogSyncing = false;
+          if (!data || !data.ok || !Array.isArray(data.poems) || !data.poems.length) return;
+          saveCachedCatalog(data.poems);
+          applyCatalog(data.poems);
+        })
+        .catch(function (err) {
+          catalogSyncing = false;
+          console.warn("시트 원고함을 불러오지 못해 기존 시집을 그대로 보여 줍니다.", err);
+        });
+    }
+
+    const BOOT_STATIC_POEMS = normalizeStaticPoems();
+    var bootPoems = BOOT_STATIC_POEMS;
+    var bootCachedRaw = readCachedCatalog();
+    if (bootCachedRaw) {
+      var bootCachedPoems = mapApiPoems(bootCachedRaw);
+      if (bootCachedPoems.length) bootPoems = bootCachedPoems;
+    }
+    POEMS = bootPoems;
+    VOLUMES = computeVolumes(POEMS);
+
     let activeId = POEMS[POEMS.length - 1].id;
     let query = "";
     let noteOpen = false;
@@ -1402,6 +1665,7 @@
     const poemCountEl = document.getElementById("poemCount");
     const readerPanelEl = document.getElementById("readerPanel");
     const searchInputEl = document.getElementById("searchInput");
+    const volumeTabsEl = document.getElementById("volumeTabs");
     const themeToggleEl = document.getElementById("themeToggle");
     const sidebarPanelEl = document.getElementById("sidebarPanel");
     const sidebarToggleEl = document.getElementById("sidebarToggle");
@@ -1650,16 +1914,80 @@
 
     /* ---------- 목록 ---------- */
 
-    function renderList() {
+    function bgCandidatesOf(poem) {
+      if (poem.bgCandidates && poem.bgCandidates.length) return poem.bgCandidates;
+      return poem.bg ? [poem.bg] : [];
+    }
+
+    function backgroundLayers(poem) {
+      return bgCandidatesOf(poem).map(function (url) {
+        return 'url("' + encodeURI(url) + '")';
+      });
+    }
+
+    function hasVolumeLabels() {
+      if (VOLUMES.length > 1) return true;
+      return VOLUMES.some(function (v) { return !!v.title; });
+    }
+
+    function renderVolumeTabs() {
+      // 권이 1개뿐이면: 부제가 없을 때는 기존과 똑같이 아무것도 표시하지 않음
+      //               부제가 있으면 "1권 · 부제" 칩만 조용히 보여 줌
+      if (!VOLUMES || VOLUMES.length <= 1) {
+        selectedVolume = "all";
+        volumeTabsEl.textContent = "";
+        if (VOLUMES && VOLUMES.length === 1 && VOLUMES[0].title) {
+          var chip = document.createElement("span");
+          chip.className = "volume-tab active volume-title-chip";
+          chip.textContent = VOLUMES[0].label;
+          volumeTabsEl.appendChild(chip);
+          volumeTabsEl.hidden = false;
+        } else {
+          volumeTabsEl.hidden = true;
+        }
+        return;
+      }
+      volumeTabsEl.hidden = false;
+      volumeTabsEl.textContent = "";
+      var tabs = [{ value: "all", label: "전체" }];
+      VOLUMES.forEach(function (v) {
+        tabs.push({ value: String(v.volume), label: v.label + " (" + v.count + ")" });
+      });
+      tabs.forEach(function (t) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "volume-tab" + (String(selectedVolume) === t.value ? " active" : "");
+        btn.textContent = t.label;
+        btn.addEventListener("click", function () {
+          if (String(selectedVolume) === t.value) return;
+          selectedVolume = t.value;
+          var first = filteredPoems()[0];
+          renderVolumeTabs();
+          if (first) {
+            selectPoem(first.id, false);
+          } else {
+            renderList();
+          }
+        });
+        volumeTabsEl.appendChild(btn);
+      });
+    }
+
+    function filteredPoems() {
       const q = query.trim().toLowerCase();
-      const filtered = POEMS.filter((p) => {
+      return POEMS.filter(function (p) {
+        if (selectedVolume !== "all" && Number(p.volume) !== Number(selectedVolume)) return false;
         if (!q) return true;
         return (
-          p.title.toLowerCase().includes(q) ||
-          p.id.toLowerCase().includes(q) ||
-          p.stanzas.join("\n").toLowerCase().includes(q)
+          p.title.toLowerCase().indexOf(q) >= 0 ||
+          p.id.toLowerCase().indexOf(q) >= 0 ||
+          p.stanzas.join("\n").toLowerCase().indexOf(q) >= 0
         );
       });
+    }
+
+    function renderList() {
+      const filtered = filteredPoems();
 
       poemCountEl.textContent = filtered.length + "편";
       poemListEl.textContent = "";
@@ -1672,7 +2000,16 @@
         return;
       }
 
+      let lastVolume = null;
       filtered.forEach((poem) => {
+        if (VOLUMES.length > 1 && selectedVolume === "all" && poem.volume !== lastVolume) {
+          const group = document.createElement("div");
+          group.className = "volume-group-label";
+          group.textContent = volumeLabelOf(poem);
+          poemListEl.appendChild(group);
+          lastVolume = poem.volume;
+        }
+
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "poem-item" + (poem.id === activeId ? " active" : "");
@@ -1687,7 +2024,7 @@
 
         const preview = document.createElement("div");
         preview.className = "poem-item-preview";
-        preview.textContent = poem.stanzas[0].replace(/\n/g, " ");
+        preview.textContent = (poem.stanzas[0] || "").replace(/\n/g, " ");
 
         btn.appendChild(no);
         btn.appendChild(title);
@@ -1719,9 +2056,10 @@
       const poem = currentPoem();
       readerPanelEl.textContent = "";
 
-      if (poem.bg) {
+      const bgLayers = backgroundLayers(poem);
+      if (bgLayers.length) {
         readerPanelEl.classList.add("has-bg");
-        readerPanelEl.style.backgroundImage = 'url("' + poem.bg + '")';
+        readerPanelEl.style.backgroundImage = bgLayers.join(", ");
       } else {
         readerPanelEl.classList.remove("has-bg");
         readerPanelEl.style.backgroundImage = "";
@@ -1737,7 +2075,7 @@
 
       const no = document.createElement("div");
       no.className = "reader-no";
-      no.textContent = "詩 · NO. " + poem.id;
+      no.textContent = "詩 · NO. " + poem.id + (hasVolumeLabels() ? " · " + volumeLabelOf(poem) : "");
 
       const title = document.createElement("h2");
       title.className = "reader-title";
@@ -1978,10 +2316,24 @@
     function loadImage(src) {
       return new Promise((resolve, reject) => {
         const img = new Image();
+        // 다른 주소(드라이브 등)의 그림은 CORS 허용 시에만 캔버스에 그릴 수 있음
+        if (/^https?:\/\//i.test(src)) {
+          img.crossOrigin = "anonymous";
+        }
         img.onload = () => resolve(img);
         img.onerror = () => reject(new Error("이미지를 불러오지 못했습니다."));
         img.src = src;
       });
+    }
+
+    async function loadPoemBg(poem) {
+      const cands = bgCandidatesOf(poem);
+      for (let i = 0; i < cands.length; i++) {
+        try {
+          return await loadImage(cands[i]);
+        } catch (_) {}
+      }
+      return null;
     }
 
     async function ensureFonts() {
@@ -2038,20 +2390,22 @@
       ctx.fillStyle = paper;
       ctx.fillRect(0, 0, W, H);
 
-      if (poem.bg) {
+      if (poem.bg || bgCandidatesOf(poem).length) {
         try {
-          const bg = await loadImage(poem.bg);
-          const drawH = Math.round((W * bg.height) / bg.width);
-          ctx.drawImage(bg, 0, 0, W, drawH);
-          if (drawH < H) {
-            const fadeStart = Math.max(0, drawH - 340);
-            const fade = ctx.createLinearGradient(0, fadeStart, 0, drawH);
-            fade.addColorStop(0, "rgba(247, 242, 231, 0)");
-            fade.addColorStop(1, "rgba(247, 242, 231, 1)");
-            ctx.fillStyle = fade;
-            ctx.fillRect(0, fadeStart, W, drawH - fadeStart);
-            ctx.fillStyle = paper;
-            ctx.fillRect(0, drawH, W, H - drawH);
+          const bg = await loadPoemBg(poem);
+          if (bg) {
+            const drawH = Math.round((W * bg.height) / bg.width);
+            ctx.drawImage(bg, 0, 0, W, drawH);
+            if (drawH < H) {
+              const fadeStart = Math.max(0, drawH - 340);
+              const fade = ctx.createLinearGradient(0, fadeStart, 0, drawH);
+              fade.addColorStop(0, "rgba(247, 242, 231, 0)");
+              fade.addColorStop(1, "rgba(247, 242, 231, 1)");
+              ctx.fillStyle = fade;
+              ctx.fillRect(0, fadeStart, W, drawH - fadeStart);
+              ctx.fillStyle = paper;
+              ctx.fillRect(0, drawH, W, H - drawH);
+            }
           }
         } catch (_) {}
       }
@@ -2196,6 +2550,7 @@
 
     /* ---------- 시작 ---------- */
 
+    renderVolumeTabs();
     renderList();
     renderReader();
 
@@ -2207,6 +2562,9 @@
     }
 
     gtag("event", "poem_view", { poem_id: activeId, poem_title: currentPoem().title });
+
+    // APPS_SCRIPT_URL 이 설정된 경우에만: 시트 원고함 최신 내용을 조용히 불러와 갱신
+    syncCatalogFromSheet();
   </script>
 </body>
 </html>
