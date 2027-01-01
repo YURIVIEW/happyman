@@ -1006,6 +1006,65 @@
       margin-top: 4px;
     }
 
+
+    /* 방문 통계 (오늘 · 누적 방문) — 2027-01-01
+       데스크톱: 사이드바 맨 아래 / 모바일·그 밖: 페이지 하단 */
+    .visit-stats {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      font-size: 12.5px;
+      font-weight: 500;
+      line-height: 1.4;
+      color: var(--text-muted);
+      letter-spacing: 0.01em;
+      word-break: keep-all;
+    }
+
+    .visit-stats .visit-item {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    .visit-stats strong {
+      color: var(--text);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .visit-stats .visit-sep {
+      color: var(--border);
+    }
+
+    .sidebar .visit-stats {
+      display: none;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .page-visit-stats {
+      margin: 22px auto 0;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      max-width: 420px;
+    }
+
+    @media (min-width: 820px) {
+      .sidebar .visit-stats {
+        display: flex;
+      }
+
+      /* 데스크톱에서 시집 보기(사이드바 있음)일 때는 페이지 하단 쪽은 숨김 */
+      .layout:not([hidden]) ~ .page-visit-stats {
+        display: none;
+      }
+    }
+
     [hidden] {
       display: none !important;
     }
@@ -1095,10 +1154,13 @@
           />
           <div class="poem-list" id="poemList"></div>
         </div>
+        <div class="visit-stats" id="visitStats" hidden aria-label="방문 통계"></div>
       </aside>
 
       <main class="reader" id="readerPanel"></main>
     </div>
+
+    <div class="visit-stats page-visit-stats" id="visitStatsPage" hidden aria-label="방문 통계"></div>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1683,6 +1745,8 @@
     const gbSubmitEl = document.getElementById("gbSubmit");
     const gbListEl = document.getElementById("gbList");
     const gbCountBadgeEl = document.getElementById("gbCountBadge");
+    const visitStatsEl = document.getElementById("visitStats");
+    const visitStatsPageEl = document.getElementById("visitStatsPage");
     const toastEl = document.getElementById("toast");
     const imgModalEl = document.getElementById("imgModal");
     const imgModalImgEl = document.getElementById("imgModalImg");
@@ -2548,6 +2612,105 @@
       gtag("event", "poem_card_download", { file_name: imgDownloadEl.getAttribute("download") });
     });
 
+
+    /* ============================================================
+       방문 통계 (오늘 · 누적 방문) — 2027-01-01
+       - 방명록 Apps Script와 같은 /exec 주소를 쓴다:
+         GET ?action=stats  → { ok, date, today, total }
+         POST { action: "visit" } → 오늘 방문 +1 후 { ok, date, today, total }
+       - 브라우저(localStorage)마다 하루 한 번(Asia/Seoul 날짜)만 방문 수를 올린다.
+       - API가 today/total 숫자를 돌려주기 전(또는 실패)에는 표시를 유지하지 않아
+         0이나 잘못된 숫자가 깜빡이지 않는다. 실패해도 시집·방명록에는 영향 없음.
+       ============================================================ */
+    const VISIT_LAST_KEY = "happyman_last_visit_date";
+    let visitSyncing = false;
+
+    /* 한국은 서머타임이 없어 UTC+9 고정 */
+    function seoulDateKey(date) {
+      var t = new Date((date || new Date()).getTime() + 9 * 60 * 60 * 1000);
+      return t.getUTCFullYear() + "-" + pad2(t.getUTCMonth() + 1) + "-" + pad2(t.getUTCDate());
+    }
+
+    function visitNumberText(n) {
+      try {
+        return Number(n).toLocaleString("ko-KR");
+      } catch (_) {
+        return String(n);
+      }
+    }
+
+    function visitPart(label, valueText) {
+      const item = document.createElement("span");
+      item.className = "visit-item";
+      item.textContent = label;
+      const num = document.createElement("strong");
+      num.textContent = valueText;
+      item.appendChild(num);
+      return item;
+    }
+
+    function renderVisitStats(todayText, totalText) {
+      [visitStatsEl, visitStatsPageEl].forEach(function (box) {
+        if (!box) return;
+        box.textContent = "";
+        box.appendChild(visitPart("오늘 ", todayText));
+        const sep = document.createElement("span");
+        sep.className = "visit-sep";
+        sep.setAttribute("aria-hidden", "true");
+        sep.textContent = "·";
+        box.appendChild(sep);
+        box.appendChild(visitPart("누적 ", totalText));
+        box.hidden = false;
+      });
+    }
+
+    function applyVisitStats(data) {
+      if (!data || data.ok !== true) return false;
+      if (typeof data.today !== "number" || typeof data.total !== "number") return false;
+      if (!isFinite(data.today) || !isFinite(data.total) || data.today < 0 || data.total < 0) return false;
+      renderVisitStats(visitNumberText(data.today), visitNumberText(data.total));
+      return true;
+    }
+
+    async function syncVisitCounter() {
+      if (!GUESTBOOK_API_URL || visitSyncing) return;
+      visitSyncing = true;
+      try {
+        const todayKey = seoulDateKey(new Date());
+        let lastKey = null;
+        try {
+          lastKey = localStorage.getItem(VISIT_LAST_KEY);
+        } catch (_) {}
+        if (lastKey !== todayKey) {
+          // 오늘 첫 방문: 방문 수 +1
+          const res = await fetch(GUESTBOOK_API_URL, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ action: "visit" })
+          });
+          const data = await res.json();
+          if (applyVisitStats(data)) {
+            try {
+              localStorage.setItem(VISIT_LAST_KEY, todayKey);
+            } catch (_) {}
+          }
+        } else {
+          // 오늘 이미 집계된 방문: 숫자만 최신으로
+          const sep = GUESTBOOK_API_URL.indexOf("?") >= 0 ? "&" : "?";
+          const res2 = await fetch(GUESTBOOK_API_URL + sep + "action=stats&t=" + Date.now(), {
+            method: "GET",
+            cache: "no-store"
+          });
+          const data2 = await res2.json();
+          applyVisitStats(data2);
+        }
+      } catch (_) {
+        // 방문 통계 실패는 조용히 무시 (시집·방명록 동작에 영향 없음)
+      } finally {
+        visitSyncing = false;
+      }
+    }
+
     /* ---------- 시작 ---------- */
 
     renderVolumeTabs();
@@ -2565,6 +2728,9 @@
 
     // APPS_SCRIPT_URL 이 설정된 경우에만: 시트 원고함 최신 내용을 조용히 불러와 갱신
     syncCatalogFromSheet();
+
+    // 방명록 Apps Script와 같은 주소로 오늘·누적 방문 수를 조용히 갱신
+    syncVisitCounter();
   </script>
 </body>
 </html>
