@@ -1910,6 +1910,8 @@
     let VOLUMES = [];
     let selectedVolume = "all";
     let catalogSyncing = false;
+    /* 첫 로드 때 정적 목록(또는 캐시)에 아직 없어 시트 로딩을 기다리는 해시 ID (예: 910410) */
+    let pendingHashId = "";
 
     function pad2(n) {
       return (n < 10 ? "0" : "") + n;
@@ -2067,6 +2069,14 @@
       } catch (_) {}
     }
 
+    function currentHashId() {
+      try {
+        return decodeURIComponent((location.hash || "").replace(/^#/, "")).trim();
+      } catch (_) {
+        return (location.hash || "").replace(/^#/, "").trim();
+      }
+    }
+
     /* 시트에서 받은 원고를 화면에 반영 */
     function applyCatalog(rawPoems) {
       var mapped = mapApiPoems(rawPoems);
@@ -2078,17 +2088,36 @@
       if (selectedVolume !== "all" && !VOLUMES.some(function (v) { return v.volume === Number(selectedVolume); })) {
         selectedVolume = "all";
       }
-      if (!POEMS.some(function (p) { return p.id === activeId; })) {
+      /* 로딩 중 지키고 있던 첫 해시(예: #910410)가 이제 목록에 있으면 기본 시로 덮지 말고 바로 그 시를 선택 */
+      var wantedId = currentHashId();
+      var wantedKnown = !!(pendingHashId && wantedId === pendingHashId && POEMS.some(function (p) { return p.id === wantedId; }));
+      if (wantedKnown) {
+        activeId = wantedId;
+        noteOpen = false;
+        pendingHashId = "";
+      } else if (!POEMS.some(function (p) { return p.id === activeId; })) {
         activeId = POEMS[POEMS.length - 1].id;
       }
       renderVolumeTabs();
       if (!sameAsNow) {
         renderList();
         renderReader();
-        var rawHash = decodeURIComponent((location.hash || "").replace(/^#/, "")).trim();
+        var rawHash = currentHashId();
         if (rawHash && rawHash !== "profile" && rawHash !== "guestbook") applyHash(false);
       }
       return true;
+    }
+
+    /* 시트 로딩이 끝났는데도 기다리던 해시 ID가 목록에 없을 때만, 기존처럼 기본 시 해시로 안전하게 정리 */
+    function fallbackPendingHash() {
+      if (!pendingHashId) return;
+      var id = pendingHashId;
+      pendingHashId = "";
+      if (currentHashId() !== id) return; /* 로딩 중 사용자가 다른 시·탭을 고른 경우 그 선택을 존중 */
+      if (POEMS.some(function (p) { return p.id === id; })) return;
+      try {
+        history.replaceState(null, "", "#" + activeId);
+      } catch (_) {}
     }
 
     /* APPS_SCRIPT_URL 이 설정돼 있을 때만 조용히 시트 원고함을 불러옴 */
@@ -2100,13 +2129,18 @@
         .then(function (res) { return res.json(); })
         .then(function (data) {
           catalogSyncing = false;
-          if (!data || !data.ok || !Array.isArray(data.poems) || !data.poems.length) return;
+          if (!data || !data.ok || !Array.isArray(data.poems) || !data.poems.length) {
+            fallbackPendingHash();
+            return;
+          }
           saveCachedCatalog(data.poems);
           applyCatalog(data.poems);
+          fallbackPendingHash();
         })
         .catch(function (err) {
           catalogSyncing = false;
           console.warn("시트 원고함을 불러오지 못해 기존 시집을 그대로 보여 줍니다.", err);
+          fallbackPendingHash();
         });
     }
 
@@ -2253,6 +2287,7 @@
       tabGuestbookEl.classList.toggle("active", showGuestbook);
       tabPoemsEl.classList.toggle("active", !showProfile && !showGuestbook);
       if (updateHash) {
+        pendingHashId = "";
         setHash(showProfile ? "profile" : showGuestbook ? "guestbook" : activeId);
       }
       document.title = showProfile
@@ -2509,6 +2544,7 @@
 
     function selectPoem(id, scroll) {
       activeId = id;
+      pendingHashId = "";
       noteOpen = false;
       renderList();
       renderReader();
@@ -2752,8 +2788,8 @@
       return false;
     }
 
-    window.addEventListener("hashchange", () => applyHash(false));
-    window.addEventListener("popstate", () => applyHash(false));
+    window.addEventListener("hashchange", () => { pendingHashId = ""; applyHash(false); });
+    window.addEventListener("popstate", () => { pendingHashId = ""; applyHash(false); });
 
     /* ---------- 시 이미지 카드 (Canvas) ---------- */
 
@@ -3954,9 +3990,16 @@
 
     const routed = applyHash(false);
     if (!routed) {
-      try {
-        history.replaceState(null, "", "#" + activeId);
-      } catch (_) {}
+      var bootHashId = currentHashId();
+      if (bootHashId) {
+        // 아직 정적 목록에 없는 시(예: 시트에 새로 추가된 #910410)일 수 있으므로
+        // 해시를 기본 시로 덮지 않고 시트 로딩을 기다린다.
+        pendingHashId = bootHashId;
+      } else {
+        try {
+          history.replaceState(null, "", "#" + activeId);
+        } catch (_) {}
+      }
     }
 
     gtag("event", "poem_view", { poem_id: activeId, poem_title: currentPoem().title });
@@ -3969,6 +4012,9 @@
 
     // 관리자(수정) 진입 버튼·모달 초기 설정 — 비밀번호는 메모리에만 잠깐 보관
     initAdminUi();
+
+    // 시트 원고함 주소가 없으면 기다리던 해시를 지금 정리
+    if (!APPS_SCRIPT_URL) fallbackPendingHash();
   </script>
 </body>
 </html>
