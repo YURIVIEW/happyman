@@ -1065,6 +1065,378 @@
       }
     }
 
+
+    /* ---------- 관리자 '수정' (2027-01-01) ---------- */
+    .admin-entry-row {
+      display: flex;
+      justify-content: center;
+      margin-top: 10px;
+    }
+
+    .admin-entry {
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      line-height: 1.4;
+      cursor: pointer;
+      opacity: 0.78;
+      transition: opacity 0.15s ease, background 0.15s ease;
+    }
+
+    .admin-entry:hover,
+    .admin-entry:focus-visible {
+      opacity: 1;
+      background: var(--surface-soft);
+    }
+
+    .sidebar .admin-entry-row {
+      display: none;
+      margin-top: 8px;
+    }
+
+    @media (min-width: 820px) {
+      .sidebar .admin-entry-row {
+        display: flex;
+      }
+
+      /* 데스크톱에서 시집 보기(사이드바 있음)일 때는 페이지 하단 버튼도 숨김 */
+      .layout:not([hidden]) ~ .page-admin-row {
+        display: none;
+      }
+    }
+
+    .tool-btn-quiet {
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 13.5px;
+      font-weight: 500;
+      padding: 9px 14px;
+      opacity: 0.85;
+    }
+
+    .tool-btn-quiet:hover {
+      background: var(--surface-soft);
+      opacity: 1;
+    }
+
+    /* 관리자 모달 */
+    .modal.admin-modal {
+      max-width: 660px;
+      max-height: calc(100vh - 24px);
+      padding: 16px 16px 18px;
+    }
+
+    .admin-body {
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 2px 2px 2px 0;
+      font-size: 17px;
+      line-height: 1.5;
+    }
+
+    .adm-intro {
+      margin: 4px 0 14px;
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--text-muted);
+      word-break: keep-all;
+    }
+
+    .adm-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .adm-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .adm-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: 0.01em;
+    }
+
+    .adm-input {
+      width: 100%;
+      font-family: inherit;
+      font-size: 18px;
+      line-height: 1.5;
+      padding: 13px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .adm-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .adm-input[readonly] {
+      background: var(--surface-soft);
+      color: var(--text-muted);
+    }
+
+    .adm-input-num {
+      max-width: 130px;
+    }
+
+    .adm-password {
+      font-size: 22px;
+      letter-spacing: 0.08em;
+      padding: 16px 16px;
+    }
+
+    .adm-textarea {
+      resize: vertical;
+      min-height: 110px;
+      line-height: 1.7;
+      white-space: pre-wrap;
+    }
+
+    .adm-textarea-body {
+      min-height: 230px;
+    }
+
+    .adm-hint {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text-muted);
+      word-break: keep-all;
+    }
+
+    .adm-check {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      word-break: keep-all;
+    }
+
+    .adm-check input {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--accent);
+    }
+
+    .adm-row-2 {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .adm-row-2 .adm-field {
+      flex: 1 1 140px;
+    }
+
+    .adm-btn {
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      padding: 11px 16px;
+      cursor: pointer;
+      word-break: keep-all;
+    }
+
+    .adm-btn:disabled {
+      opacity: 0.55;
+      cursor: default;
+    }
+
+    .adm-btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .adm-btn-big {
+      font-size: 18px;
+      padding: 15px 18px;
+    }
+
+    .adm-btn-small {
+      font-size: 14px;
+      padding: 8px 12px;
+      border-radius: 10px;
+    }
+
+    .adm-btn-quiet {
+      background: transparent;
+      color: var(--text-muted);
+    }
+
+    .adm-error {
+      background: rgba(190, 70, 55, 0.1);
+      border: 1px solid rgba(190, 70, 55, 0.35);
+      color: #a93a2c;
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.5;
+      word-break: keep-all;
+    }
+
+    :root[data-theme="dark"] .adm-error {
+      color: #f0a79b;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .adm-error {
+        color: #f0a79b;
+      }
+    }
+
+    .adm-success {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      border-radius: 10px;
+      padding: 10px 13px;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .adm-note {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .adm-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .adm-count {
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .adm-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .adm-vol-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.03em;
+      padding: 8px 2px 0;
+      word-break: keep-all;
+    }
+
+    .adm-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      background: var(--bg);
+      flex-wrap: wrap;
+    }
+
+    .adm-row-hidden {
+      opacity: 0.62;
+    }
+
+    .adm-row-main {
+      flex: 1 1 200px;
+      min-width: 0;
+    }
+
+    .adm-row-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .adm-row-name {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--text);
+      word-break: keep-all;
+    }
+
+    .adm-badge-hidden {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px 8px;
+    }
+
+    .adm-row-meta {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .adm-row-btns {
+      display: flex;
+      gap: 6px;
+      flex: 0 0 auto;
+    }
+
+    .adm-editor-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 4px;
+      flex-wrap: wrap;
+    }
+
+    .adm-editor-actions .adm-btn-primary {
+      flex: 1 1 160px;
+    }
+
+    .adm-notice {
+      margin: 2px 0 0;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text-muted);
+      word-break: keep-all;
+    }
+
+    .adm-modal-footer {
+      display: flex;
+      justify-content: center;
+      margin-top: 14px;
+    }
+
     [hidden] {
       display: none !important;
     }
@@ -1155,12 +1527,18 @@
           <div class="poem-list" id="poemList"></div>
         </div>
         <div class="visit-stats" id="visitStats" hidden aria-label="방문 통계"></div>
+        <div class="admin-entry-row sidebar-admin-row">
+          <button type="button" class="admin-entry" id="adminEntrySidebar" aria-label="관리자 관리">🔒 관리</button>
+        </div>
       </aside>
 
       <main class="reader" id="readerPanel"></main>
     </div>
 
     <div class="visit-stats page-visit-stats" id="visitStatsPage" hidden aria-label="방문 통계"></div>
+    <div class="admin-entry-row page-admin-row">
+      <button type="button" class="admin-entry" id="adminEntryPage" aria-label="관리자 관리">🔒 관리</button>
+    </div>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1179,6 +1557,16 @@
         <a class="btn-primary" id="imgDownload" download>📥 PNG로 저장</a>
         <button type="button" class="btn-pill" id="imgModalClose2">닫기</button>
       </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="adminModal" hidden>
+    <div class="modal admin-modal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+      <div class="modal-head">
+        <strong id="adminTitle">🔐 관리자</strong>
+        <button type="button" class="modal-close" id="adminCloseBtn" aria-label="닫기">✕</button>
+      </div>
+      <div class="admin-body" id="adminBody"></div>
     </div>
   </div>
 
@@ -1760,6 +2148,12 @@
     const gbCountBadgeEl = document.getElementById("gbCountBadge");
     const visitStatsEl = document.getElementById("visitStats");
     const visitStatsPageEl = document.getElementById("visitStatsPage");
+    const adminModalEl = document.getElementById("adminModal");
+    const adminTitleEl = document.getElementById("adminTitle");
+    const adminBodyEl = document.getElementById("adminBody");
+    const adminCloseBtnEl = document.getElementById("adminCloseBtn");
+    const adminEntrySidebarEl = document.getElementById("adminEntrySidebar");
+    const adminEntryPageEl = document.getElementById("adminEntryPage");
     const toastEl = document.getElementById("toast");
     const imgModalEl = document.getElementById("imgModal");
     const imgModalImgEl = document.getElementById("imgModalImg");
@@ -2226,8 +2620,16 @@
       saveBtn.textContent = "🖼️ 이미지 저장";
       saveBtn.addEventListener("click", () => savePoemImage(poem, saveBtn));
 
+      const editBtn = document.createElement("button");
+      editBtn.type = "button";
+      editBtn.className = "tool-btn tool-btn-quiet";
+      editBtn.id = "poemEditBtn";
+      editBtn.textContent = "✏️ 수정";
+      editBtn.addEventListener("click", () => onReaderEditClick(poem.id));
+
       tools.appendChild(shareBtn);
       tools.appendChild(saveBtn);
+      tools.appendChild(editBtn);
 
       const footer = document.createElement("div");
       footer.className = "reader-footer";
@@ -2724,6 +3126,826 @@
       }
     }
 
+
+    /* ============================================================
+       관리자 '수정' (2027-01-01) — 비밀번호 기반, 보안형
+       - 비밀번호는 오직 JS 메모리(adminPassword)에만 잠시 보관한다.
+         localStorage · sessionStorage · 쿠키 · URL 어디에도 저장하지 않는다.
+       - 모달을 닫으면(닫기 버튼 · ESC · 배경 클릭) adminPassword = "" 즉시 초기화.
+       - 서버(Code-v2.gs)는 비밀번호를 솔트 + SHA-256 해시로만 보관하고,
+         연속 5회 실패 시 10분 잠금, 영구 삭제 없음(숨김만 지원).
+       - 각 시 읽기 화면의 [✏️ 수정] 버튼: 인증 전이면 비밀번호 창 → 인증되면
+         목록을 거치지 않고 그 시 편집 폼으로 바로 들어간다.
+         이미 인증한 상태(메모리에 adminPassword 있음)면 바로 편집 폼으로.
+       ============================================================ */
+    let adminPassword = "";      // 메모리에만. 어디에도 저장하지 않는다!
+    let adminPoems = [];         // 숨김 포함 전체
+    let adminVolumes = [];
+    let adminBgFiles = [];
+    let adminView = "login";     // login | list | edit | create
+    let adminAuthBusy = false;
+    let adminSaving = false;
+    let adminPendingPoemId = "";
+    let adminOpenedFromReader = false;
+    let adminLoginErrorText = "";
+    let adminListMessage = "";
+    let adminEls = {};
+
+    function adminPost(payload) {
+      if (!APPS_SCRIPT_URL) {
+        return Promise.reject(new Error("시집 서버 주소가 설정되지 않았습니다."));
+      }
+      return fetch(APPS_SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload),
+        cache: "no-store"
+      }).then(function (res) {
+        return res.json();
+      });
+    }
+
+    function adminModalOpen() {
+      return adminModalEl && adminModalEl.hidden === false;
+    }
+
+    function openAdminModal() {
+      adminModalEl.hidden = false;
+      document.body.classList.add("modal-open");
+    }
+
+    function closeAdminModal() {
+      // 닫는 순간 비밀번호와 관리자 데이터를 메모리에서 바로 지운다.
+      adminPassword = "";
+      adminPoems = [];
+      adminVolumes = [];
+      adminLoginErrorText = "";
+      adminListMessage = "";
+      adminPendingPoemId = "";
+      adminOpenedFromReader = false;
+      adminSaving = false;
+      adminAuthBusy = false;
+      adminView = "login";
+      adminEls = {};
+      if (adminModalEl) adminModalEl.hidden = true;
+      if (adminBodyEl) adminBodyEl.textContent = "";
+      document.body.classList.remove("modal-open");
+    }
+
+    function adminEl(tag, className, text) {
+      var el = document.createElement(tag);
+      if (className) el.className = className;
+      if (text !== undefined && text !== null) el.textContent = text;
+      return el;
+    }
+
+    function adminButton(label, className, onClick) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = className;
+      b.textContent = label;
+      b.addEventListener("click", function (e) {
+        if (e && e.preventDefault) e.preventDefault();
+        onClick(e);
+      });
+      return b;
+    }
+
+    function adminField(labelText, control, hintText) {
+      var wrap = adminEl("div", "adm-field");
+      var label = adminEl("label", "adm-label", labelText);
+      if (control.id) label.setAttribute("for", control.id);
+      wrap.appendChild(label);
+      wrap.appendChild(control);
+      if (hintText) wrap.appendChild(adminEl("div", "adm-hint", hintText));
+      return wrap;
+    }
+
+    function applyAdminPayload(data) {
+      adminPoems = Array.isArray(data.poems) ? data.poems : [];
+      adminVolumes = Array.isArray(data.volumes) ? data.volumes : [];
+      if (Array.isArray(data.bgFiles)) adminBgFiles = data.bgFiles;
+    }
+
+    function findAdminPoem(id) {
+      for (var i = 0; i < adminPoems.length; i++) {
+        if (String(adminPoems[i].id) === String(id)) return adminPoems[i];
+      }
+      return null;
+    }
+
+    function adminVolumeTitleOf(volume) {
+      for (var i = 0; i < adminVolumes.length; i++) {
+        if (Number(adminVolumes[i].volume) === Number(volume) && adminVolumes[i].title) return adminVolumes[i].title;
+      }
+      return "";
+    }
+
+    /* 저장 직후: 메인 화면(POEMS · VOLUMES · localStorage 캐시)을 즉시 갱신 */
+    function applyAdminCatalog(data) {
+      var cat = data && data.catalog;
+      if (!cat || !Array.isArray(cat.poems) || !cat.poems.length) return false;
+      saveCachedCatalog(cat.poems);
+      return applyCatalog(cat.poems);
+    }
+
+    /* ── 로그인 창 ── */
+
+    function renderAdminLogin() {
+      adminView = "login";
+      adminTitleEl.textContent = "🔐 관리자 확인";
+      adminBodyEl.textContent = "";
+      adminEls = {};
+
+      var introText = (adminOpenedFromReader && adminPendingPoemId)
+        ? "이 시를 고치려면 관리자 비밀번호가 필요합니다."
+        : "시를 고치거나 새로 쓰려면 관리자 비밀번호를 입력해 주세요.";
+      adminBodyEl.appendChild(adminEl("p", "adm-intro", introText));
+
+      var form = document.createElement("form");
+      form.className = "adm-form adm-login-form";
+      form.setAttribute("novalidate", "novalidate");
+
+      var input = document.createElement("input");
+      input.type = "password";
+      input.id = "admPasswordInput";
+      input.className = "adm-input adm-password";
+      input.value = "";
+      input.setAttribute("autocomplete", "off");
+      input.setAttribute("autocapitalize", "off");
+      input.setAttribute("autocorrect", "off");
+      input.setAttribute("spellcheck", "false");
+      input.setAttribute("placeholder", "관리자 비밀번호");
+      input.setAttribute("aria-label", "관리자 비밀번호");
+      input.setAttribute("maxlength", "100");
+      form.appendChild(input);
+
+      var err = adminEl("div", "adm-error", adminLoginErrorText || "");
+      err.setAttribute("role", "alert");
+      err.hidden = !adminLoginErrorText;
+      form.appendChild(err);
+
+      var submit = document.createElement("button");
+      submit.type = "submit";
+      submit.className = "adm-btn adm-btn-primary adm-btn-big";
+      submit.id = "admLoginSubmit";
+      submit.textContent = "확인";
+      form.appendChild(submit);
+
+      form.appendChild(adminEl("p", "adm-note", "비밀번호는 저장되지 않으며, 창을 닫으면 바로 지워집니다."));
+
+      form.addEventListener("submit", function (e) {
+        if (e && e.preventDefault) e.preventDefault();
+        submitAdminLogin();
+      });
+      adminBodyEl.appendChild(form);
+
+      var cancel = adminButton("닫기", "adm-btn adm-btn-quiet", closeAdminModal);
+      cancel.id = "admLoginClose";
+      adminBodyEl.appendChild(cancel);
+
+      adminEls = { form: form, pw: input, error: err, submit: submit, close: cancel };
+      if (input.focus) { try { input.focus(); } catch (_) {} }
+    }
+
+    function submitAdminLogin() {
+      if (adminAuthBusy) return;
+      var input = adminEls.pw;
+      var errEl = adminEls.error;
+      var submitBtn = adminEls.submit;
+      var pw = input ? String(input.value || "") : "";
+
+      function showError(msg) {
+        adminLoginErrorText = msg;
+        if (errEl) { errEl.textContent = msg; errEl.hidden = !msg; }
+      }
+
+      if (!pw) { showError("비밀번호를 입력해 주세요."); return; }
+      if (!APPS_SCRIPT_URL) { showError("시집 서버 주소가 설정되지 않았습니다."); return; }
+
+      adminAuthBusy = true;
+      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = "확인 중..."; }
+      showError("");
+
+      adminPost({ action: "admin_verify", password: pw }).then(function (data) {
+        adminAuthBusy = false;
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = "확인"; }
+        if (!data || data.ok !== true) {
+          if (input) input.value = "";
+          showError((data && data.error) ? data.error : "비밀번호를 확인하지 못했습니다.");
+          return;
+        }
+        // 인증 성공: 비밀번호는 이 화면(메모리)에만 잠시 보관한다.
+        adminPassword = pw;
+        adminLoginErrorText = "";
+        applyAdminPayload(data);
+        if (adminOpenedFromReader) {
+          var target = adminPendingPoemId ? findAdminPoem(adminPendingPoemId) : null;
+          adminPendingPoemId = "";
+          if (target) { renderAdminEditor(target, "edit", true); return; }
+          adminOpenedFromReader = false;
+        }
+        renderAdminList();
+      }).catch(function () {
+        adminAuthBusy = false;
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = "확인"; }
+        if (input) input.value = "";
+        showError("서버에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.");
+      });
+    }
+
+    /* ── 목록 화면 ── */
+
+    function renderAdminList() {
+      adminView = "list";
+      adminTitleEl.textContent = "📚 시 관리";
+      adminBodyEl.textContent = "";
+      adminEls = { rows: [] };
+
+      var top = adminEl("div", "adm-topbar");
+      var newBtn = adminButton("＋ 새 시 쓰기", "adm-btn adm-btn-primary adm-btn-big", function () {
+        renderAdminEditor(null, "create", false);
+      });
+      newBtn.id = "admNewBtn";
+      top.appendChild(newBtn);
+
+      var pubCount = 0;
+      adminPoems.forEach(function (p) { if (p.published) pubCount++; });
+      top.appendChild(adminEl("span", "adm-count", "전체 " + adminPoems.length + "편 · 공개 " + pubCount + " · 숨김 " + (adminPoems.length - pubCount)));
+      adminBodyEl.appendChild(top);
+      adminEls.newBtn = newBtn;
+
+      if (adminListMessage) {
+        adminBodyEl.appendChild(adminEl("div", "adm-success", adminListMessage));
+      }
+
+      var listWrap = adminEl("div", "adm-list");
+      var lastVol = null;
+      adminPoems.forEach(function (poem) {
+        if (poem.volume !== lastVol) {
+          var volTitle = adminVolumeTitleOf(poem.volume) || poem.volumeTitle || "";
+          listWrap.appendChild(adminEl("div", "adm-vol-label", volumeLabelText(poem.volume, volTitle)));
+          lastVol = poem.volume;
+        }
+        listWrap.appendChild(adminPoemRow(poem));
+      });
+      if (!adminPoems.length) {
+        listWrap.appendChild(adminEl("div", "empty-state", "아직 시가 없습니다. [＋ 새 시 쓰기]로 첫 시를 적어 보세요."));
+      }
+      adminBodyEl.appendChild(listWrap);
+      adminEls.list = listWrap;
+
+      var footer = adminEl("div", "adm-modal-footer");
+      var closeBtn = adminButton("닫기", "adm-btn adm-btn-quiet", closeAdminModal);
+      closeBtn.id = "admListClose";
+      footer.appendChild(closeBtn);
+      adminBodyEl.appendChild(footer);
+      adminEls.close = closeBtn;
+    }
+
+    function adminPoemRow(poem) {
+      var row = adminEl("div", "adm-row" + (poem.published ? "" : " adm-row-hidden"));
+      row.setAttribute("data-id", String(poem.id));
+
+      var main = adminEl("div", "adm-row-main");
+      var titleLine = adminEl("div", "adm-row-title");
+      titleLine.appendChild(adminEl("span", "adm-row-name", poem.title || "(제목 없음)"));
+      if (!poem.published) titleLine.appendChild(adminEl("span", "adm-badge-hidden", "[숨김]"));
+      main.appendChild(titleLine);
+      main.appendChild(adminEl("div", "adm-row-meta", "No. " + poem.id + " · 순서 " + poem.order + (poem.date ? " · " + poem.date : "")));
+      row.appendChild(main);
+
+      var btns = adminEl("div", "adm-row-btns");
+      var editBtn = adminButton("✏️ 수정", "adm-btn adm-btn-small adm-edit-btn", function () {
+        if (adminSaving) return;
+        renderAdminEditor(poem, "edit", false);
+      });
+      editBtn.id = "admEdit_" + poem.id;
+      btns.appendChild(editBtn);
+
+      var toggleBtn = adminButton(poem.published ? "숨김" : "공개", "adm-btn adm-btn-small adm-btn-quiet", function () {
+        toggleAdminPublished(poem);
+      });
+      toggleBtn.id = "admToggle_" + poem.id;
+      toggleBtn.disabled = adminSaving;
+      btns.appendChild(toggleBtn);
+
+      row.appendChild(btns);
+      adminEls.rows.push({ id: poem.id, row: row, editBtn: editBtn, toggleBtn: toggleBtn });
+      return row;
+    }
+
+    function adminPoemPayload(poem) {
+      return {
+        id: poem.id,
+        volume: poem.volume,
+        volumeTitle: poem.volumeTitle || "",
+        order: poem.order,
+        title: poem.title,
+        date: poem.date || "",
+        body: poem.body || "",
+        note: poem.note || "",
+        bgImage: poem.bgImage || "",
+        published: !!poem.published
+      };
+    }
+
+    function toggleAdminPublished(poem) {
+      if (adminSaving) return;
+      if (!adminPassword) { renderAdminLogin(); return; }
+      var payloadPoem = adminPoemPayload(poem);
+      payloadPoem.published = !poem.published;
+      saveAdminPoem("edit", payloadPoem, false, false, payloadPoem.published ? "다시 공개했습니다." : "숨김으로 바꿨습니다.");
+    }
+
+    /* ── 편집 · 새 시 폼 ── */
+
+    function todayIsoSeoul() {
+      var t = new Date(Date.now() + 9 * 60 * 60 * 1000);
+      return t.getUTCFullYear() + "-" + pad2(t.getUTCMonth() + 1) + "-" + pad2(t.getUTCDate());
+    }
+
+    function defaultPoemForCreate() {
+      var maxVol = 1;
+      adminVolumes.forEach(function (v) { if (Number(v.volume) > maxVol) maxVol = Number(v.volume); });
+      var nextOrder = 1;
+      adminPoems.forEach(function (p) {
+        if (Number(p.volume) === maxVol && Number(p.order) >= nextOrder) nextOrder = Number(p.order) + 1;
+      });
+      return {
+        id: "",
+        volume: maxVol,
+        volumeTitle: adminVolumeTitleOf(maxVol),
+        order: nextOrder,
+        title: "",
+        date: todayIsoSeoul(),
+        body: "",
+        note: "",
+        bgImage: "",
+        published: true
+      };
+    }
+
+    function renderAdminEditor(poem, mode, fromReader) {
+      var isEdit = mode === "edit";
+      adminView = isEdit ? "edit" : "create";
+      adminOpenedFromReader = isEdit && !!fromReader;
+      adminTitleEl.textContent = isEdit ? "✏️ 시 수정" : "✏️ 새 시 쓰기";
+      adminBodyEl.textContent = "";
+      adminEls = {};
+
+      var src = (isEdit && poem) ? poem : defaultPoemForCreate();
+
+      var form = document.createElement("form");
+      form.className = "adm-form adm-editor";
+      form.setAttribute("novalidate", "novalidate");
+
+      /* 시 번호 */
+      var idInput = document.createElement("input");
+      idInput.type = "text";
+      idInput.id = "admFieldId";
+      idInput.className = "adm-input";
+      idInput.value = isEdit ? String(src.id || "") : "";
+      idInput.setAttribute("autocomplete", "off");
+      idInput.setAttribute("maxlength", "32");
+      idInput.setAttribute("placeholder", "예: 270105 (6자리)");
+      if (isEdit) idInput.setAttribute("readonly", "readonly");
+      form.appendChild(adminField(
+        "시 번호 (id)",
+        idInput,
+        isEdit ? "이미 있는 시 번호는 바꿀 수 없습니다." : "6자리 숫자 예: 270105 · 영문·숫자·-·_ 도 됩니다."
+      ));
+
+      /* 권 + 순서 */
+      var volInput = document.createElement("input");
+      volInput.type = "number";
+      volInput.id = "admFieldVolume";
+      volInput.className = "adm-input adm-input-num";
+      volInput.value = String(src.volume || 1);
+      volInput.setAttribute("min", "1");
+      volInput.setAttribute("step", "1");
+      volInput.setAttribute("inputmode", "numeric");
+
+      var orderInput = document.createElement("input");
+      orderInput.type = "number";
+      orderInput.id = "admFieldOrder";
+      orderInput.className = "adm-input adm-input-num";
+      orderInput.value = String(src.order || 1);
+      orderInput.setAttribute("min", "1");
+      orderInput.setAttribute("step", "1");
+      orderInput.setAttribute("inputmode", "numeric");
+
+      var row2 = adminEl("div", "adm-row-2");
+      row2.appendChild(adminField("권 (숫자)", volInput));
+      row2.appendChild(adminField("순서 (숫자)", orderInput));
+      form.appendChild(row2);
+
+      /* 권 부제 + 일괄 변경 체크 */
+      var volTitleInput = document.createElement("input");
+      volTitleInput.type = "text";
+      volTitleInput.id = "admFieldVolumeTitle";
+      volTitleInput.className = "adm-input";
+      volTitleInput.value = String(src.volumeTitle || "");
+      volTitleInput.setAttribute("maxlength", "120");
+      volTitleInput.setAttribute("placeholder", "예: 계절이 건넨 안부 (비워도 됩니다)");
+      form.appendChild(adminField("권 부제 (선택)", volTitleInput, "같은 권 시들의 목록 위에 \"제N권 · 부제\"로 보입니다."));
+
+      var applyAllWrap = adminEl("label", "adm-check");
+      applyAllWrap.setAttribute("for", "admFieldApplyAll");
+      var applyAllInput = document.createElement("input");
+      applyAllInput.type = "checkbox";
+      applyAllInput.id = "admFieldApplyAll";
+      applyAllInput.checked = false;
+      applyAllWrap.appendChild(applyAllInput);
+      applyAllWrap.appendChild(adminEl("span", "", "같은 권 전체 시의 부제도 함께 바꾸기"));
+      form.appendChild(applyAllWrap);
+
+      /* 제목 */
+      var titleInput = document.createElement("input");
+      titleInput.type = "text";
+      titleInput.id = "admFieldTitle";
+      titleInput.className = "adm-input";
+      titleInput.value = String(src.title || "");
+      titleInput.setAttribute("maxlength", "120");
+      titleInput.setAttribute("placeholder", "시 제목");
+      form.appendChild(adminField("제목", titleInput));
+
+      /* 작성일 */
+      var dateInput = document.createElement("input");
+      dateInput.type = "text";
+      dateInput.id = "admFieldDate";
+      dateInput.className = "adm-input";
+      dateInput.value = String(src.date || "");
+      dateInput.setAttribute("maxlength", "10");
+      dateInput.setAttribute("inputmode", "numeric");
+      dateInput.setAttribute("placeholder", "YYYY-MM-DD (예: 2027-01-02)");
+      form.appendChild(adminField("작성일", dateInput, "비워 두면 시 번호에서 자동으로 계산합니다."));
+
+      /* 본문 */
+      var bodyInput = document.createElement("textarea");
+      bodyInput.id = "admFieldBody";
+      bodyInput.className = "adm-input adm-textarea adm-textarea-body";
+      bodyInput.value = String(src.body || "");
+      bodyInput.setAttribute("rows", "12");
+      bodyInput.setAttribute("placeholder", "연 사이는 빈 줄로 나누세요");
+      form.appendChild(adminField("본문", bodyInput, "연 사이는 빈 줄로 나누세요. 연 안의 줄바꿈은 Enter 한 번."));
+
+      /* 작가노트 */
+      var noteInput = document.createElement("textarea");
+      noteInput.id = "admFieldNote";
+      noteInput.className = "adm-input adm-textarea";
+      noteInput.value = String(src.note || "");
+      noteInput.setAttribute("rows", "5");
+      noteInput.setAttribute("placeholder", "작가노트 (없으면 비워 두세요)");
+      form.appendChild(adminField("작가노트", noteInput));
+
+      /* 배경 그림: 드롭다운(폴더 파일) + 직접 입력 */
+      var bgSelect = document.createElement("select");
+      bgSelect.id = "admFieldBgSelect";
+      bgSelect.className = "adm-input";
+      bgSelect.setAttribute("aria-label", "배경 그림 선택");
+      var optNone = document.createElement("option");
+      optNone.value = "";
+      optNone.textContent = "배경 없음";
+      bgSelect.appendChild(optNone);
+      adminBgFiles.forEach(function (name) {
+        var o = document.createElement("option");
+        o.value = name;
+        o.textContent = name;
+        bgSelect.appendChild(o);
+      });
+      var optCustom = document.createElement("option");
+      optCustom.value = "__custom__";
+      optCustom.textContent = "직접 입력 (파일 이름 · 드라이브 링크)";
+      bgSelect.appendChild(optCustom);
+
+      var bgInput = document.createElement("input");
+      bgInput.type = "text";
+      bgInput.id = "admFieldBg";
+      bgInput.className = "adm-input";
+      bgInput.setAttribute("maxlength", "500");
+      bgInput.setAttribute("placeholder", "배경이미지 폴더의 파일 이름 (예: willow-bg.png) 또는 드라이브 링크");
+
+      var currentBg = String(src.bgImage || "");
+      if (currentBg && adminBgFiles.indexOf(currentBg) < 0) {
+        bgSelect.value = "__custom__";
+      } else {
+        bgSelect.value = currentBg;
+      }
+      bgInput.value = currentBg;
+      bgSelect.addEventListener("change", function () {
+        var v = String(bgSelect.value || "");
+        if (v === "__custom__") {
+          if (bgInput.focus) { try { bgInput.focus(); } catch (_) {} }
+          return;
+        }
+        bgInput.value = v;
+      });
+
+      var bgWrap = adminEl("div", "adm-field");
+      var bgLabel = adminEl("label", "adm-label", "배경 그림");
+      bgLabel.setAttribute("for", "admFieldBgSelect");
+      bgWrap.appendChild(bgLabel);
+      bgWrap.appendChild(bgSelect);
+      bgWrap.appendChild(bgInput);
+      bgWrap.appendChild(adminEl("div", "adm-hint", "새 그림은 먼저 드라이브 '배경이미지' 폴더에 올려 두면 여기 목록에 나타납니다. (여기서 파일 업로드는 하지 않습니다.)"));
+      form.appendChild(bgWrap);
+
+      /* 공개 / 숨김 */
+      var pubSelect = document.createElement("select");
+      pubSelect.id = "admFieldPublished";
+      pubSelect.className = "adm-input";
+      var optPub = document.createElement("option");
+      optPub.value = "true";
+      optPub.textContent = "공개 (시집에 바로 보임)";
+      pubSelect.appendChild(optPub);
+      var optHide = document.createElement("option");
+      optHide.value = "false";
+      optHide.textContent = "숨김 (시집에 안 보임)";
+      pubSelect.appendChild(optHide);
+      pubSelect.value = src.published ? "true" : "false";
+      form.appendChild(adminField("공개 / 숨김", pubSelect, "영구 삭제 기능은 없습니다. 시집에서 감추려면 [숨김]을 고르세요."));
+
+      /* 오류 표시 */
+      var err = adminEl("div", "adm-error", "");
+      err.setAttribute("role", "alert");
+      err.hidden = true;
+      form.appendChild(err);
+
+      /* 저장 · 닫기 */
+      var actions = adminEl("div", "adm-editor-actions");
+      var saveBtn = document.createElement("button");
+      saveBtn.type = "submit";
+      saveBtn.className = "adm-btn adm-btn-primary adm-btn-big";
+      saveBtn.id = "admSaveBtn";
+      saveBtn.textContent = "저장";
+      actions.appendChild(saveBtn);
+      var closeBtn = adminButton("닫기", "adm-btn adm-btn-quiet adm-btn-big", closeAdminModal);
+      closeBtn.id = "admEditorClose";
+      actions.appendChild(closeBtn);
+      form.appendChild(actions);
+
+      form.appendChild(adminEl("p", "adm-notice", "※ 영구 삭제 기능은 없습니다. 시를 감추려면 [공개/숨김]에서 숨김을 고르세요. 저장하면 시집 화면에 바로 반영됩니다."));
+
+      form.addEventListener("submit", function (e) {
+        if (e && e.preventDefault) e.preventDefault();
+        submitAdminEditor(isEdit);
+      });
+
+      adminBodyEl.appendChild(form);
+      adminEls = {
+        form: form,
+        id: idInput,
+        volume: volInput,
+        order: orderInput,
+        volumeTitle: volTitleInput,
+        applyAll: applyAllInput,
+        title: titleInput,
+        date: dateInput,
+        body: bodyInput,
+        note: noteInput,
+        bgSelect: bgSelect,
+        bg: bgInput,
+        published: pubSelect,
+        error: err,
+        saveBtn: saveBtn,
+        close: closeBtn
+      };
+    }
+
+    function showAdminEditorError(msg) {
+      if (adminEls && adminEls.error) {
+        adminEls.error.textContent = msg;
+        adminEls.error.hidden = !msg;
+      } else {
+        toast(msg);
+      }
+    }
+
+    function showAdminSavingState(saving) {
+      if (adminEls && adminEls.saveBtn) {
+        adminEls.saveBtn.disabled = saving;
+        adminEls.saveBtn.textContent = saving ? "저장 중..." : "저장";
+      }
+      if (adminEls && adminEls.rows) {
+        adminEls.rows.forEach(function (r) {
+          if (r.toggleBtn) r.toggleBtn.disabled = saving;
+          if (r.editBtn) r.editBtn.disabled = saving;
+        });
+      }
+    }
+
+    function submitAdminEditor(isEdit) {
+      if (adminSaving) return;
+      var e = adminEls;
+
+      function showErr(msg) {
+        if (!e.error) return;
+        e.error.textContent = msg;
+        e.error.hidden = !msg;
+      }
+
+      showErr("");
+      var idVal = String(e.id.value || "").trim();
+      var titleVal = String(e.title.value || "").trim();
+      var bodyVal = String(e.body.value || "");
+      var volumeVal = String(e.volume.value || "").trim();
+      var orderVal = String(e.order.value || "").trim();
+      var dateVal = String(e.date.value || "").trim();
+      var volumeTitleVal = String(e.volumeTitle.value || "").trim();
+      var noteVal = String(e.note.value || "");
+      var bgVal = String(e.bg.value || "").trim();
+
+      if (!idVal) { showErr("시 번호를 입력해 주세요. (예: 270105)"); return; }
+      if (!/^[A-Za-z0-9_-]{1,32}$/.test(idVal)) { showErr("시 번호는 1~32자의 영문, 숫자, - 또는 _ 만 쓸 수 있습니다."); return; }
+      if (!/^\d+$/.test(volumeVal) || Number(volumeVal) < 1) { showErr("권은 1 이상의 정수로 적어 주세요."); return; }
+      if (!/^\d+$/.test(orderVal) || Number(orderVal) < 1) { showErr("순서는 1 이상의 정수로 적어 주세요."); return; }
+      if (!titleVal) { showErr("제목을 입력해 주세요."); return; }
+      if (titleVal.length > 120) { showErr("제목은 120자까지 쓸 수 있습니다."); return; }
+      if (!bodyVal.trim()) { showErr("본문을 입력해 주세요."); return; }
+      if (bodyVal.length > 20000) { showErr("본문은 20,000자까지 쓸 수 있습니다."); return; }
+      if (noteVal.length > 10000) { showErr("작가노트는 10,000자까지 쓸 수 있습니다."); return; }
+      if (dateVal && !/^\d{4}-\d{2}-\d{2}$/.test(dateVal)) { showErr("작성일은 YYYY-MM-DD 형식으로 적어 주세요. (예: 2027-01-02)"); return; }
+
+      var published = String(e.published.value) === "true";
+      var poemPayload = {
+        id: idVal,
+        volume: Number(volumeVal),
+        volumeTitle: volumeTitleVal,
+        order: Number(orderVal),
+        title: titleVal,
+        date: dateVal,
+        body: bodyVal,
+        note: noteVal,
+        bgImage: bgVal,
+        published: published
+      };
+      var applyAll = !!(e.applyAll && e.applyAll.checked);
+      saveAdminPoem(isEdit ? "edit" : "create", poemPayload, applyAll, adminOpenedFromReader, "저장했습니다.");
+    }
+
+    function saveAdminPoem(mode, poemPayload, applyAll, fromReader, successMsg) {
+      if (adminSaving) return;
+      if (!adminPassword) { renderAdminLogin(); return; }
+      adminSaving = true;
+      showAdminSavingState(true);
+
+      adminPost({
+        action: "admin_save",
+        password: adminPassword,
+        mode: mode,
+        poem: poemPayload,
+        applyVolumeTitleToAll: !!applyAll
+      }).then(function (data) {
+        adminSaving = false;
+        if (!data || data.ok !== true) {
+          showAdminSavingState(false);
+          var msg = (data && data.error) ? data.error : "저장하지 못했습니다.";
+          if (data && data.locked) {
+            clearAdminPassword();
+            adminLoginErrorText = msg;
+            renderAdminLogin();
+            return;
+          }
+          if (adminView === "edit" || adminView === "create") {
+            showAdminEditorError(msg);
+          } else {
+            adminListMessage = "";
+            renderAdminList();
+            toast(msg);
+          }
+          return;
+        }
+        applyAdminPayload(data);
+        applyAdminCatalog(data);      // 메인 화면 POEMS · VOLUMES · localStorage 캐시 즉시 갱신
+        adminSaving = false;
+        var doneMsg = successMsg || "저장했습니다.";
+        if (fromReader || adminOpenedFromReader) {
+          closeAdminModal();       // 닫으면서 adminPassword 도 바로 지워진다
+          toast(doneMsg + " 화면에 바로 반영됩니다.");
+          return;
+        }
+        adminListMessage = doneMsg + " 시집 화면에 바로 반영됩니다.";
+        toast(doneMsg);
+        renderAdminList();
+      }).catch(function () {
+        adminSaving = false;
+        showAdminSavingState(false);
+        var msg = "서버에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.";
+        if (adminView === "edit" || adminView === "create") {
+          showAdminEditorError(msg);
+        } else {
+          toast(msg);
+          renderAdminList();
+        }
+      });
+    }
+
+    function clearAdminPassword() {
+      adminPassword = "";
+    }
+
+    /* ── 각 시 읽기 화면의 [✏️ 수정] 버튼 → 편집 폼으로 바로 ── */
+
+    function onReaderEditClick(poemId) {
+      if (adminPassword) {
+        // 이미 인증한 상태(메모리에 비밀번호 있음) → 비밀번호 창 없이 바로 그 시 편집 폼
+        openAdminForPoem(poemId);
+        return;
+      }
+      adminPendingPoemId = String(poemId || "");
+      adminOpenedFromReader = true;
+      adminLoginErrorText = "";
+      openAdminModal();
+      renderAdminLogin();
+    }
+
+    function openAdminForPoem(poemId) {
+      adminPendingPoemId = String(poemId || "");
+      adminOpenedFromReader = true;
+      adminTitleEl.textContent = "🔐 관리자 확인";
+      adminBodyEl.textContent = "";
+      adminEls = {};
+      adminBodyEl.appendChild(adminEl("p", "adm-intro", "잠시만요, 확인 중입니다..."));
+      openAdminModal();
+      adminPost({ action: "admin_verify", password: adminPassword }).then(function (data) {
+        if (!data || data.ok !== true) {
+          clearAdminPassword();
+          adminLoginErrorText = (data && data.error) ? data.error : "다시 비밀번호를 입력해 주세요.";
+          renderAdminLogin();
+          return;
+        }
+        applyAdminPayload(data);
+        var target = findAdminPoem(poemId);
+        adminPendingPoemId = "";
+        if (target) {
+          renderAdminEditor(target, "edit", true);
+        } else {
+          adminOpenedFromReader = false;
+          renderAdminList();
+        }
+      }).catch(function () {
+        adminLoginErrorText = "서버에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.";
+        renderAdminLogin();
+      });
+    }
+
+    /* ── 하단 [🔒 관리] 버튼: 숨김 다시 공개 · 새 시 · 전체 목록 ── */
+
+    function openAdminFromEntry() {
+      adminPendingPoemId = "";
+      adminOpenedFromReader = false;
+      adminLoginErrorText = "";
+      adminListMessage = "";
+      if (adminPassword) {
+        openAdminForList();
+      } else {
+        openAdminModal();
+        renderAdminLogin();
+      }
+    }
+
+    function openAdminForList() {
+      adminTitleEl.textContent = "🔐 관리자 확인";
+      adminBodyEl.textContent = "";
+      adminEls = {};
+      adminBodyEl.appendChild(adminEl("p", "adm-intro", "잠시만요, 확인 중입니다..."));
+      openAdminModal();
+      adminPost({ action: "admin_verify", password: adminPassword }).then(function (data) {
+        if (!data || data.ok !== true) {
+          clearAdminPassword();
+          adminLoginErrorText = (data && data.error) ? data.error : "";
+          renderAdminLogin();
+          return;
+        }
+        applyAdminPayload(data);
+        renderAdminList();
+      }).catch(function () {
+        adminLoginErrorText = "서버에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.";
+        renderAdminLogin();
+      });
+    }
+
+    function initAdminUi() {
+      if (adminModalEl) adminModalEl.hidden = true;
+      if (adminBodyEl) adminBodyEl.textContent = "";
+      [adminEntrySidebarEl, adminEntryPageEl].forEach(function (btn) {
+        if (!btn) return;
+        btn.addEventListener("click", function (e) {
+          if (e && e.preventDefault) e.preventDefault();
+          openAdminFromEntry();
+        });
+      });
+      if (adminCloseBtnEl) adminCloseBtnEl.addEventListener("click", closeAdminModal);
+      if (adminModalEl) adminModalEl.addEventListener("click", function (e) {
+        if (e && e.target === adminModalEl) closeAdminModal();
+      });
+      // ESC 로 닫기 — 닫으면 adminPassword = "" 즉시 초기화
+      document.addEventListener("keydown", function (e) {
+        if (e && e.key === "Escape" && adminModalOpen()) closeAdminModal();
+      });
+    }
+
     /* ---------- 시작 ---------- */
 
     renderVolumeTabs();
@@ -2744,6 +3966,9 @@
 
     // 방명록 Apps Script와 같은 주소로 오늘·누적 방문 수를 조용히 갱신
     syncVisitCounter();
+
+    // 관리자(수정) 진입 버튼·모달 초기 설정 — 비밀번호는 메모리에만 잠깐 보관
+    initAdminUi();
   </script>
 </body>
 </html>
